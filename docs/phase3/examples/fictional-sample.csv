@@ -1,0 +1,6 @@
+type,code,name_en,name_rw,official_code,parent_code,domain,kind,area_code,competency_code,grade_level_code,outcome_type,skill_codes,source_reference,sequence
+learning_area,DEMO-AREA-1,DEMO fictional area (not real curriculum),,,,literacy,,,,,,,example row,1
+competency,DEMO-COMP-1,DEMO fictional competency,,,,,subject,DEMO-AREA-1,,,,,example row,1
+skill,DEMO-SKILL-1,DEMO fictional skill one,,,,,,,DEMO-COMP-1,,,,example row,1
+skill,DEMO-SKILL-2,DEMO fictional skill two,,,,,,,DEMO-COMP-1,,,,example row,2
+outcome,DEMO-OUT-1,DEMO fictional outcome,,,,,,DEMO-AREA-1,,demo-grade-1,example outcome type,DEMO-SKILL-1;DEMO-SKILL-2,example row,1

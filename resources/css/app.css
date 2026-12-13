@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito/index.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+|--------------------------------------------------------------------------
+| AkabaGO design tokens
+|--------------------------------------------------------------------------
+| Brand colours come from the brand brief. Because the raw brand colours do not
+| all pass WCAG AA contrast for text, each colour has a scale and a documented
+| role (docs/phase1/design-system.md). Measured contrast ratios:
+|
+|   white on brand-500 (#159B62)   3.56  -> NOT for body text; fills, large display text, icons
+|   white on brand-700 (#0F7A4D)   5.37  -> buttons and text links
+|   white on learn-700 (#3F63AD)   5.83  -> blue buttons and text
+|   ink on sun-500 (#F5BD45)       7.75  -> yellow is always a FILL with dark text
+|   ink on coral-500 (#F28C68)     5.52  -> coral is always a FILL with dark text
+|   ink on white / cream          13.3 / 12.7
+|   ink-muted on white / cream     6.5 / 6.2
+|
+| Never use sun-* or coral-* (500 or lighter) as text colour on a light background.
+*/
+@theme {
+    --font-sans: 'Nunito Variable', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto,
+        'Helvetica Neue', Arial, sans-serif;
+
+    /* Growth green: progress, confidence, hope */
+    --color-brand-50: #eaf6f0;
+    --color-brand-100: #d2ede0;
+    --color-brand-200: #a7dbc1;
+    --color-brand-300: #6fc29a;
+    --color-brand-400: #3bad7c;
+    --color-brand-500: #159b62;
+    --color-brand-600: #118352;
+    --color-brand-700: #0f7a4d;
+    --color-brand-800: #0c6b43;
+    --color-brand-900: #0a4e32;
+    --color-brand-950: #072f20;
+
+    /* Discovery yellow: curiosity, optimism. Fill only. */
+    --color-sun-50: #fff9ec;
+    --color-sun-100: #fcefc9;
+    --color-sun-200: #fadf9b;
+    --color-sun-300: #f8d16f;
+    --color-sun-400: #f7c75a;
+    --color-sun-500: #f5bd45;
+    --color-sun-600: #d99a1c;
+    --color-sun-700: #8a5a00;
+
+    /* Playful coral: warmth, creativity. Fill only (700 is the text-safe shade). */
+    --color-coral-50: #fef3ee;
+    --color-coral-100: #fde4da;
+    --color-coral-200: #f9c9b5;
+    --color-coral-300: #f6ad90;
+    --color-coral-500: #f28c68;
+    --color-coral-600: #e06f47;
+    --color-coral-700: #b4532f;
+
+    /* Learning blue: trust, exploration */
+    --color-learn-50: #eef2fa;
+    --color-learn-100: #e4ebf8;
+    --color-learn-200: #c4d2ef;
+    --color-learn-300: #9db4e0;
+    --color-learn-500: #5c80c9;
+    --color-learn-600: #4b6fb9;
+    --color-learn-700: #3f63ad;
+    --color-learn-800: #324e8a;
+
+    /* Text and surfaces */
+    --color-ink: #17352b;
+    --color-ink-muted: #4a6359;
+    --color-cream: #fff9ec;
+
+    --radius-card: 1.25rem;
+    --radius-control: 0.75rem;
+
+    --shadow-soft: 0 1px 2px rgb(23 53 43 / 0.06), 0 8px 24px -8px rgb(23 53 43 / 0.12);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    body {
+        @apply bg-white font-sans text-base leading-relaxed text-ink antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-extrabold leading-tight tracking-tight text-ink;
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    /* One visible, high-contrast focus style everywhere (keyboard users). */
+    :focus-visible {
+        outline: 3px solid var(--color-learn-700);
+        outline-offset: 3px;
+        border-radius: 0.25rem;
+    }
+
+    ::selection {
+        background: var(--color-sun-300);
+        color: var(--color-ink);
+    }
+}
+
+/* Mobile menu built on <details>: works without JavaScript. */
+details.nav-menu > summary {
+    list-style: none;
+}
+details.nav-menu > summary::-webkit-details-marker {
+    display: none;
+}

@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - bootstrap
+        - config
+        - routes
+        - tests
+    # Start strict and keep it strict. Raise to 8 once the model layer exists (Phase 2).
+    level: 6
+    treatPhpDocTypesAsCertain: false
+    # Tests construct data providers and use framework helpers that PHPStan cannot always see.
+    ignoreErrors: []
