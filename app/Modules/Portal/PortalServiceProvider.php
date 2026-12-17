@@ -4,19 +4,17 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal;
 
-use App\Modules\Activities\Models\Activity;
-use App\Modules\Content\Models\ContentItem;
-use App\Modules\Curriculum\Models\CurriculumFramework;
-use App\Modules\People\Models\Guardianship;
 use App\Modules\Portal\Http\Controllers\ChildDataExportController;
 use App\Modules\Portal\Http\Controllers\DashboardController;
+use App\Modules\Portal\Http\Controllers\ReportExportController;
+use App\Modules\Portal\Livewire\AccountPage;
 use App\Modules\Portal\Livewire\AuditLogPage;
 use App\Modules\Portal\Livewire\NotificationsPage;
+use App\Modules\Portal\Livewire\ReportsPage;
 use App\Modules\Portal\Livewire\SecurityPage;
 use App\Modules\Portal\Livewire\UsersPage;
-use App\Modules\Schools\Enums\MembershipType;
+use App\Modules\Portal\Services\PortalNavigation;
 use App\Modules\Schools\Models\School;
-use App\Modules\Schools\Services\MembershipResolver;
 use App\Support\Tenancy\CurrentSchool;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Route;
@@ -37,65 +35,28 @@ final class PortalServiceProvider extends ServiceProvider
         Route::middleware(['web', 'auth'])->get('/app/security', SecurityPage::class)->name('security');
 
         Route::middleware(['web', 'auth'])->get('/app/notifications', NotificationsPage::class)->name('notifications');
+        Route::middleware(['web', 'auth'])->get('/app/account', AccountPage::class)->name('account');
+
+        // Reports and their CSV need the active school (a school administrator's own school) and are re-authorised inside.
+        Route::middleware(['web', 'auth', 'active-school'])->prefix('app')->group(function (): void {
+            Route::get('/reports', ReportsPage::class)->name('reports');
+            Route::get('/reports/export/{scope}', ReportExportController::class)->middleware('throttle:12,1')->name('reports.export');
+        });
 
         // Platform staff only (re-checked inside the component on every request).
         Route::middleware(['web', 'auth'])->get('/app/users', UsersPage::class)->name('admin.users');
         Route::middleware(['web', 'auth'])->get('/app/audit', AuditLogPage::class)->name('admin.audit');
 
-        // Navigation depends on what the user may do in the ACTIVE school. Links are a convenience only:
-        // every page and action is still authorised on the server.
+        // The portal shell (sidebar, header, role badge). What is listed depends on what the person may do in the ACTIVE
+        // school; links are a convenience only, every page and action is still authorised on the server.
         view()->composer('components.layouts.portal', function (View $view): void {
             $user = auth()->user();
             $current = app(CurrentSchool::class)->id();
-            $nav = [];
-
-            if ($user !== null) {
-                $resolver = app(MembershipResolver::class);
-
-                $nav[] = ['route' => 'curriculum.browser', 'label' => 'portal.nav.curriculum'];
-                $nav[] = ['route' => 'security', 'label' => 'portal.nav.security'];
-                if (Guardianship::query()->where('user_id', $user->id)->effective()->exists()) {
-                    $nav[] = ['route' => 'guardian.learn', 'label' => 'portal.nav.learn'];
-                }
-                if ($user->can('viewAny', Activity::class)) {
-                    $nav[] = ['route' => 'activities.library', 'label' => 'portal.nav.activities'];
-                }
-                if ($user->can('viewAny', ContentItem::class)) {
-                    $nav[] = ['route' => 'content.library', 'label' => 'portal.nav.content'];
-                }
-                if ($user->can('manage-languages')) {
-                    $nav[] = ['route' => 'content.languages', 'label' => 'portal.nav.languages'];
-                }
-                if ($user->can('create', CurriculumFramework::class)) {
-                    $nav[] = ['route' => 'curriculum.manage', 'label' => 'portal.nav.curriculum_manage'];
-                }
-
-                if (Guardianship::query()->where('user_id', $user->id)->where('status', Guardianship::STATUS_ACTIVE)->exists()) {
-                    // Includes a caregiver whose access is paused, so they can see why the child is not listed.
-                    $nav[] = ['route' => 'people.children', 'label' => 'portal.nav.children'];
-                }
-
-                if ($user->isPlatformStaff()) {
-                    $nav[] = ['route' => 'schools.index', 'label' => 'portal.nav.schools'];
-                    $nav[] = ['route' => 'admin.users', 'label' => 'portal.nav.users'];
-                    $nav[] = ['route' => 'admin.audit', 'label' => 'portal.nav.audit'];
-                }
-
-                if ($current !== null) {
-                    if ($resolver->canManage($user, $current)) {
-                        $nav[] = ['route' => 'schools.years', 'label' => 'portal.nav.years'];
-                        $nav[] = ['route' => 'schools.classes', 'label' => 'portal.nav.classes'];
-                        $nav[] = ['route' => 'schools.staff', 'label' => 'portal.nav.staff'];
-                    }
-
-                    if ($resolver->activeMembership($user, $current, MembershipType::Teacher) !== null) {
-                        $nav[] = ['route' => 'schools.my-classes', 'label' => 'portal.nav.my_classes'];
-                    }
-                }
-            }
+            $shell = $user === null ? ['groups' => [], 'role' => ['key' => 'member', 'label' => '', 'tone' => 'brand']] : app(PortalNavigation::class)->for($user, $current);
 
             $view->with([
-                'navigation' => $nav,
+                'navGroups' => $shell['groups'],
+                'roleBadge' => $shell['role'],
                 'unreadNotifications' => $user === null ? 0 : $user->unreadNotifications()->count(),
                 'activeSchoolName' => $current === null ? null : School::query()->whereKey($current)->value('name'),
             ]);

@@ -1,11 +1,11 @@
-<div>
+<div class="tone-coral">
     <x-flash />
     <p><a href="{{ route('people.children') }}" class="font-bold text-brand-800 underline underline-offset-4">← {{ __('people.children.title') }}</a></p>
-    <h1 class="mt-2 text-3xl">{{ $learner->display_name }}</h1>
+    <h1 class="mt-2 text-3xl tn-ink">{{ $learner->display_name }}</h1>
     @if ($learner->status === 'archived')<p class="mt-2"><x-badge tone="coral">{{ __('people.status.archived') }}</x-badge> <span class="text-sm text-ink-muted">{{ __('people.child.archived_note') }}</span></p>@endif
 
     <div class="mt-8 grid gap-6 lg:grid-cols-2">
-        <section class="rounded-card bg-white p-6 shadow-soft ring-1 ring-ink/5" aria-labelledby="details-h">
+        <section class="surface p-6" aria-labelledby="details-h">
             <h2 id="details-h" class="text-xl">{{ __('people.child.details') }}</h2>
             @if ($editing)
                 <form wire:submit="save" class="mt-3 space-y-3">
@@ -38,7 +38,7 @@
         </section>
 
         @if ($canConsent)
-        <section class="rounded-card bg-white p-6 shadow-soft ring-1 ring-ink/5" aria-labelledby="consent-h">
+        <section class="surface p-6" aria-labelledby="consent-h">
             <h2 id="consent-h" class="text-xl">{{ __('people.child.consents') }}</h2>
             <ul class="mt-3 space-y-2">
                 @foreach ($consents as $c)
@@ -65,7 +65,7 @@
 
             @if ($learner->status === 'active')
                 <p class="mt-2 max-w-2xl">{{ __('people.child.withdraw_text') }}</p>
-                <x-button type="button" variant="secondary" class="mt-3" wire:click="withdraw" wire:confirm="{{ __('people.child.withdraw_confirm') }}">{{ __('people.child.withdraw_button') }}</x-button>
+                <x-button type="button" variant="danger" class="mt-3" wire:click="withdraw" wire:confirm="{{ __('people.child.withdraw_confirm') }}">{{ __('people.child.withdraw_button') }}</x-button>
             @endif
 
             <h3 class="mt-6 text-lg">{{ __('people.child.delete_title') }}</h3>

@@ -24,7 +24,14 @@ return [
         'password' => 'Password',
     ],
 
+    'show_password' => 'Show password',
+    'hide_password' => 'Hide password',
+    'working' => 'Please wait…',
+
     'login' => [
+        'welcome' => 'Welcome back',
+        'subtitle' => 'Sign in to your AkabaGO workspace.',
+        'secure_note' => 'Your sign-in is protected. We never show or email your password.',
         'title' => 'Sign in',
         'remember' => 'Keep me signed in on this device',
         'submit' => 'Sign in',

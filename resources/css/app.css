@@ -366,3 +366,221 @@ details.nav-menu > summary::-webkit-details-marker {
         padding-block: 0.6rem;
     }
 }
+
+/*
+|--------------------------------------------------------------------------
+| Portal shell: sidebar, drawer, header menus
+|--------------------------------------------------------------------------
+| Plain CSS (no inline styles, no scripts needed to lay out). JavaScript only toggles data attributes: see app.js.
+*/
+.app-shell {
+    min-height: 100vh;
+}
+.app-main {
+    min-width: 0;
+}
+.app-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgb(15 23 42 / 0.45);
+}
+.app-backdrop[hidden] {
+    display: none;
+}
+.app-sidebar {
+    position: fixed;
+    inset-block: 0;
+    left: 0;
+    z-index: 50;
+    display: flex;
+    width: min(20rem, 86vw);
+    flex-direction: column;
+    background: linear-gradient(180deg, var(--color-brand-900) 0%, #0f1e4a 55%, var(--color-brand-950) 100%);
+    color: var(--color-brand-100);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+.app-sidebar[data-open='true'] {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.25s ease;
+}
+@media (min-width: 1024px) {
+    .app-shell {
+        display: flex;
+    }
+    .app-main {
+        flex: 1;
+    }
+    .app-backdrop {
+        display: none;
+    }
+    .app-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        width: 16rem;
+        flex-shrink: 0;
+        transform: none;
+        visibility: visible;
+        transition: width 0.2s ease;
+    }
+    html[data-sidebar='collapsed'] .app-sidebar {
+        width: 4.75rem;
+    }
+    html[data-sidebar='collapsed'] .app-sidebar .sb-label {
+        display: none;
+    }
+    html[data-sidebar='collapsed'] .app-sidebar .nav-item {
+        justify-content: center;
+        padding-inline: 0;
+    }
+    html[data-sidebar='collapsed'] .collapse-icon {
+        transform: rotate(180deg);
+    }
+}
+.nav-item {
+    position: relative;
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: var(--radius-control);
+    padding-inline: 0.5rem;
+    font-weight: 700;
+    color: var(--color-brand-100);
+    transition: background-color 0.15s, color 0.15s;
+}
+.nav-item:hover {
+    background: rgb(255 255 255 / 0.09);
+    color: #fff;
+}
+.nav-item-active {
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+}
+.nav-item-active::before {
+    content: '';
+    position: absolute;
+    left: -0.75rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 0.3rem;
+    border-radius: 0 0.3rem 0.3rem 0;
+    background: var(--color-sun-500);
+}
+/* A coloured tile behind every menu icon: one tone per kind of page, so the menu can be read by colour as well as by word. */
+.nav-icon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 0.6rem;
+    background: var(--tn-solid);
+    color: var(--tn-on);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+.nav-item:not(.nav-item-active) .nav-icon {
+    background: color-mix(in srgb, var(--tn-solid) 78%, transparent);
+}
+.nav-item-active .nav-icon {
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85);
+}
+.menu-item {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: var(--radius-control);
+    padding-inline: 0.75rem;
+    font-weight: 700;
+    text-align: left;
+}
+.menu-item:hover {
+    background: var(--color-surface);
+}
+details.user-menu > summary {
+    list-style: none;
+}
+details.user-menu > summary::-webkit-details-marker {
+    display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .app-sidebar,
+    .nav-item {
+        transition: none;
+    }
+}
+
+button.is-loading {
+    cursor: progress;
+    opacity: 0.85;
+}
+button.is-loading [data-spinner] {
+    display: inline-block;
+}
+[data-spinner] {
+    display: none;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-spinner] {
+        animation-duration: 2s;
+    }
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Tones
+|--------------------------------------------------------------------------
+| One small palette of the official colours, set as custom properties on an element so any component can colour itself:
+|   --tn-tint  light background    --tn-ink  readable text/icon colour on the tint
+|   --tn-solid strong fill         --tn-on   text/icon colour that is readable ON the solid fill
+| Every pair was checked for contrast (see the table at the top of this file).
+*/
+.tone-brand { --tn-tint: var(--color-brand-100); --tn-ink: var(--color-brand-700); --tn-solid: var(--color-brand-400); --tn-on: #fff; --tn-deep: var(--color-brand-700); }
+.tone-grow { --tn-tint: var(--color-grow-100); --tn-ink: var(--color-grow-700); --tn-solid: var(--color-grow-500); --tn-on: var(--color-ink); --tn-deep: var(--color-grow-700); }
+.tone-sun { --tn-tint: var(--color-sun-100); --tn-ink: var(--color-sun-700); --tn-solid: var(--color-sun-500); --tn-on: var(--color-ink); --tn-deep: var(--color-sun-600); }
+.tone-coral { --tn-tint: var(--color-coral-100); --tn-ink: var(--color-coral-700); --tn-solid: var(--color-coral-500); --tn-on: var(--color-ink); --tn-deep: var(--color-coral-600); }
+.tone-learn { --tn-tint: var(--color-learn-100); --tn-ink: var(--color-learn-800); --tn-solid: var(--color-learn-500); --tn-on: var(--color-ink); --tn-deep: var(--color-learn-700); }
+.tone-magic { --tn-tint: var(--color-magic-100); --tn-ink: var(--color-magic-700); --tn-solid: var(--color-magic-500); --tn-on: #fff; --tn-deep: var(--color-magic-700); }
+.tone-bloom { --tn-tint: var(--color-bloom-100); --tn-ink: var(--color-bloom-700); --tn-solid: var(--color-bloom-300); --tn-on: var(--color-ink); --tn-deep: var(--color-bloom-700); }
+
+.tn-tint { background: var(--tn-tint); color: var(--tn-ink); }
+.tn-solid { background: var(--tn-solid); color: var(--tn-on); }
+.tn-ink { color: var(--tn-ink); }
+.tn-top { border-top: 4px solid var(--tn-solid); }
+.tn-left { border-left: 4px solid var(--tn-solid); }
+
+/* Hero banner at the top of each dashboard. */
+.hero { position: relative; overflow: hidden; border-radius: 1.5rem; color: #fff; background: linear-gradient(120deg, var(--hero-a), var(--hero-b)); }
+.hero-brand { --hero-a: var(--color-brand-600); --hero-b: var(--color-brand-800); }
+.hero-magic { --hero-a: var(--color-magic-600); --hero-b: var(--color-magic-700); }
+.hero-learn { --hero-a: var(--color-learn-700); --hero-b: var(--color-brand-700); }
+.hero-grow { --hero-a: var(--color-grow-600); --hero-b: var(--color-grow-800); }
+.hero-coral { --hero-a: var(--color-brand-600); --hero-b: var(--color-magic-600); }
+.hero-sun { --hero-a: var(--color-sun-300); --hero-b: var(--color-coral-300); color: var(--color-ink); }
+
+/* ---------- Module pages and forms ---------- */
+/* Cards: .surface is a section/form card with a tone bar on top; .surface-row is a list row with a tone bar on the left.
+   The tone comes from the page root (.tone-*); without one they use Primary Blue. */
+.surface { background: #fff; border: 1px solid var(--color-line); border-top: 4px solid var(--tn-solid, var(--color-brand-400)); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+.surface-row { background: #fff; border: 1px solid var(--color-line); border-left: 4px solid var(--tn-solid, var(--color-brand-400)); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+a.surface-row:hover, .surface-row:hover { border-color: var(--tn-solid, var(--color-brand-400)); }
+.surface h2 { display: flex; align-items: center; gap: 0.5rem; }
+
+/* Form controls: a tinted field with a clear border, and a tone-coloured focus ring. */
+.field-control { background: color-mix(in srgb, var(--tn-tint, var(--color-brand-100)) 30%, #fff); }
+main label { color: var(--color-ink); }
+main table:not(.sr-only) { border-collapse: separate; border-spacing: 0; width: 100%; }
+main table:not(.sr-only) thead th { background: var(--tn-tint, var(--color-brand-100)); color: var(--tn-ink, var(--color-brand-800)); font-weight: 800; }
+main table:not(.sr-only) tbody tr:nth-child(even) td, main table:not(.sr-only) tbody tr:nth-child(even) th { background: color-mix(in srgb, var(--tn-tint, var(--color-brand-100)) 22%, #fff); }

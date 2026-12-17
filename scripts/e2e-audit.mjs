@@ -49,7 +49,7 @@ await login('teacher-one@example.test'); await go('/app/audit');
 ok('a teacher is refused', await forbidden()); await logout();
 await login('platform@example.test'); await go('/app/audit');
 ok('platform staff can open the audit log', (await path())==='/app/audit' && !(await forbidden()));
-ok('the menu has an Audit log entry', await ev(`[...document.querySelectorAll('header nav a')].some(a=>a.getAttribute('href')?.endsWith('/app/audit'))`));
+ok('the menu has an Audit log entry', await ev(`[...document.querySelectorAll('#app-sidebar nav a')].some(a=>a.getAttribute('href')?.endsWith('/app/audit'))`));
 const rows=()=>ev(`[...document.querySelectorAll('main li')].filter(l=>(l.getAttribute('wire:key')||'').startsWith('audit-')).length`);
 const n=await rows(); ok('entries are listed (up to 50 per page)', n>0 && n<=50, String(n));
 await ev(`(s=>{s.value='auth.login';s.dispatchEvent(new Event('change',{bubbles:true}));return 1})(document.querySelector('#f-action'))`); await sleep(1500);

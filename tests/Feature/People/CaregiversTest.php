@@ -391,7 +391,12 @@ final class CaregiversTest extends TestCase
         }
 
         $this->actingAs($aunt)->get('/app/children')->assertOk()->assertSee('Your access to one child is paused')->assertDontSee('Kanyana');
-        $this->actingAs($aunt)->get('/app')->assertOk()->assertSee('Your access to one child is paused')->assertDontSee('Kanyana');
+        $this->actingAs($aunt)->get('/app')
+            ->assertOk()
+            ->assertSee('Your access to one child is paused')
+            ->assertSee('None of your children are available right now')
+            ->assertSee('All my children')
+            ->assertDontSee('Kanyana');
 
         // authority is NOT transferred: the rows are untouched, so nobody was promoted
         $this->assertSame($before, Guardianship::query()->where('learner_id', $c['learner']->id)->orderBy('id')->get(['user_id', 'is_primary', 'can_consent', 'can_manage_profile', 'can_manage_caregivers'])->toArray());

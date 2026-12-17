@@ -1,10 +1,10 @@
-<div>
+<div class="tone-learn">
     <x-flash />
-    <h1 class="text-3xl">{{ __('content.languages.title') }}</h1>
+    <x-ui.page-header icon="languages" tone="learn">{{ __('content.languages.title') }}</x-ui.page-header>
     <p class="mt-2 max-w-3xl text-ink-muted">{{ __('content.languages.intro') }}</p>
     <div class="mt-4"><x-form.errors /></div>
 
-    <div class="mt-6 overflow-x-auto rounded-card bg-white shadow-soft ring-1 ring-ink/5">
+    <div class="mt-6 overflow-x-auto surface">
         <table class="w-full text-left">
             <caption class="sr-only">{{ __('content.languages.title') }}</caption>
             <thead class="border-b border-ink/10 text-sm"><tr>
@@ -34,7 +34,7 @@
         </table>
     </div>
 
-    <form wire:submit="add" class="mt-8 max-w-md space-y-3 rounded-card bg-white p-5 shadow-soft ring-1 ring-ink/5">
+    <form wire:submit="add" class="mt-8 max-w-md space-y-3 surface p-5">
         <h2 class="text-lg">{{ __('content.languages.add') }}</h2>
         <x-form.field for="new_code" :label="__('content.languages.code')" :hint="__('content.languages.code_hint')"><x-form.input id="new_code" wire:model="new_code" required maxlength="3" /></x-form.field>
         <x-form.field for="new_name" :label="__('content.languages.native_name')"><x-form.input id="new_name" wire:model="new_name" required /></x-form.field>

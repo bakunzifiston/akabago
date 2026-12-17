@@ -1,5 +1,5 @@
-<div>
-    <h1 class="text-3xl">{{ __('portal.audit.title') }}</h1>
+<div class="tone-sun">
+    <x-ui.page-header icon="scroll-text" tone="sun">{{ __('portal.audit.title') }}</x-ui.page-header>
     <p class="mt-2 max-w-3xl text-ink-muted">{{ __('portal.audit.intro') }}</p>
 
     <form class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" wire:submit.prevent>
@@ -26,7 +26,7 @@
 
     <ul class="mt-3 space-y-2">
         @forelse ($rows as $row)
-            <li class="rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5" wire:key="audit-{{ $row->id }}">
+            <li class="surface-row p-4" wire:key="audit-{{ $row->id }}">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <p class="font-extrabold">{{ $row->action }}</p>
                     <p class="text-sm text-ink-muted"><time datetime="{{ $row->occurred_at->utc()->toIso8601String() }}">{{ $row->occurred_at->setTimezone($timezone)->format('Y-m-d H:i:s') }}</time></p>

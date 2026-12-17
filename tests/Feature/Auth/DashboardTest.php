@@ -32,6 +32,7 @@ final class DashboardTest extends TestCase
         $this->actingAs($a['teacher'])->withSession($this->inSchool($a['school']))->get('/app')
             ->assertOk()
             ->assertSee('Your classes')
+            ->assertSee('Learners in your classes')
             ->assertSee('Class A-assigned')
             ->assertSee('1 learner')
             ->assertDontSee('Class A-unassigned')
@@ -48,6 +49,7 @@ final class DashboardTest extends TestCase
         $this->actingAs($a['admin'])->withSession($this->inSchool($a['school']))->get('/app')
             ->assertOk()
             ->assertSee('Your school')
+            ->assertSee('Learners per class')
             ->assertSee('Setting up: 4 of 5 steps done', false)
             ->assertSee('Invite a guardian to enrol a child')
             ->assertDontSee('Platform');
@@ -55,7 +57,8 @@ final class DashboardTest extends TestCase
         $this->makeChildInClass($a['assignedClass'], 'Kanyana');
 
         $this->actingAs($a['admin'])->withSession($this->inSchool($a['school']))->get('/app')
-            ->assertSee('Setting up: 5 of 5 steps done', false);
+            ->assertSee('Setting up: 5 of 5 steps done', false)
+            ->assertSee('All set up. Well done.');
     }
 
     public function test_a_guardian_sees_their_children_and_nobody_elses(): void
@@ -78,8 +81,20 @@ final class DashboardTest extends TestCase
         $platform = $this->platformAdmin(PlatformRole::PlatformAdmin);
         $content = $this->platformAdmin(PlatformRole::ContentAdmin);
 
-        $this->actingAs($platform)->get('/app')->assertOk()->assertSee('Active schools')->assertSee('Suspended accounts');
-        $this->actingAs($content)->get('/app')->assertOk()->assertSee('Waiting for review')->assertDontSee('Suspended accounts');
+        $this->actingAs($platform)->get('/app')
+            ->assertOk()
+            ->assertSee('Active schools')
+            ->assertSee('Suspended accounts')
+            ->assertSee('Learners in classes')
+            ->assertSee('Active classes')
+            ->assertSee('Learners per school')
+            ->assertSee('Latest activity')
+            ->assertSee('Latest notifications');
+        $this->actingAs($content)->get('/app')
+            ->assertOk()
+            ->assertSee('Waiting for review')
+            ->assertSee('Content by stage')
+            ->assertDontSee('Suspended accounts');
     }
 
     public function test_someone_with_nothing_yet_gets_an_honest_empty_state_and_no_stale_message(): void

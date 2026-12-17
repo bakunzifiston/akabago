@@ -68,13 +68,13 @@ if(child){ await visit(child,'guardian child page'); await ev(`[...document.quer
 await visit('/app/learn','guardian learn'); await visit('/app/security','security');
 await logout();
 await login('admin-one@example.test');
-await visit('/app','school admin home'); await visit('/app/school/classes','classes'); await visit('/app/school/staff','staff'); await visit('/app/school/years','years');
+await visit('/app','school admin home'); await visit('/app/school/classes','classes'); await visit('/app/reports','school reports'); await visit('/app/school/staff','staff'); await visit('/app/school/years','years');
 const roster=await ev(`(a=>a&&new URL(a.href).pathname)(document.querySelector('a[href*="/app/school/classes/"]'))`); await go('/app/school/classes');
 const r2=await ev(`(a=>a&&new URL(a.href).pathname)(document.querySelector('a[href*="/app/school/classes/"]'))`); if(r2) await visit(r2,'class roster');
 await logout();
 await login('teacher-one@example.test'); await visit('/app','teacher home'); await visit('/app/classes','my classes'); await visit('/app/notifications','notifications'); await logout();
 await login('platform@example.test');
-await visit('/app','platform home'); await visit('/app/users','people'); await visit('/app/audit','audit log'); await visit('/app/schools','schools'); await visit('/app/content','content library'); await visit('/app/curriculum','curriculum'); await visit('/app/activities','activities'); await visit('/app/languages','languages');
+await visit('/app','platform home'); await visit('/app/users','people'); await visit('/app/reports','platform reports'); await visit('/app/account','account'); await visit('/app/audit','audit log'); await visit('/app/schools','schools'); await visit('/app/content','content library'); await visit('/app/curriculum','curriculum'); await visit('/app/activities','activities'); await visit('/app/languages','languages');
 ok('no 5xx responses and no JavaScript errors', failedReq.length===0 && errors.length===0, [...failedReq,...errors].join(' | '));
 const bad=results.filter(r=>r.startsWith('FAIL')); console.log(`\n${results.length-bad.length}/${results.length} passed`);
 chrome.kill(); ws.close(); process.exit(bad.length?1:0);

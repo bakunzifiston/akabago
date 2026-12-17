@@ -1,6 +1,6 @@
-<div>
+<div class="tone-grow">
     <x-flash />
-    <h1 class="text-3xl">{{ __('portal.security.title') }}</h1>
+    <x-ui.page-header icon="shield-check" tone="grow">{{ __('portal.security.title') }}</x-ui.page-header>
     <p class="mt-2 max-w-3xl text-ink-muted">{{ __('portal.security.intro') }}</p>
     <div class="mt-4"><x-form.errors /></div>
 
@@ -8,7 +8,7 @@
         <p role="alert" class="mt-4 max-w-3xl rounded-card bg-sun-100 p-4 font-bold">{{ __('portal.security.required') }}</p>
     @endif
 
-    <section class="mt-6 max-w-xl space-y-4 rounded-card bg-white p-6 shadow-soft ring-1 ring-ink/5" aria-labelledby="tf-h">
+    <section class="mt-6 max-w-xl space-y-4 surface p-6" aria-labelledby="tf-h">
         <h2 id="tf-h" class="text-xl">{{ __('portal.security.app_title') }}</h2>
 
         @if ($enrolled)

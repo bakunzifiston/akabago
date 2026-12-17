@@ -1,6 +1,6 @@
-<div>
+<div class="tone-coral">
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-3xl">{{ __('portal.notifications.title') }}</h1>
+        <x-ui.page-header icon="bell" tone="coral">{{ __('portal.notifications.title') }}</x-ui.page-header>
         @if ($unread > 0)
             <x-button type="button" variant="secondary" wire:click="markAllRead">{{ __('portal.notifications.mark_all') }}</x-button>
         @endif

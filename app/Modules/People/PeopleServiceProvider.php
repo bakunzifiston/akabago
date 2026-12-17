@@ -14,6 +14,8 @@ use App\Modules\People\Livewire\ClassRosterPage;
 use App\Modules\People\Livewire\MyChildrenPage;
 use App\Modules\People\Models\Learner;
 use App\Modules\People\Policies\LearnerPolicy;
+use App\Modules\People\Services\GuardianDirectory;
+use App\Support\Contracts\KnowsGuardians;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -22,6 +24,11 @@ use Livewire\Livewire;
 /** Guardians, children, provisional enrolment and consent. */
 final class PeopleServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->bind(KnowsGuardians::class, GuardianDirectory::class);
+    }
+
     public function boot(): void
     {
         Gate::policy(Learner::class, LearnerPolicy::class);

@@ -1,4 +1,4 @@
-<section class="rounded-card bg-white p-6 shadow-soft ring-1 ring-ink/5" aria-labelledby="cg-h">
+<section class="surface p-6" aria-labelledby="cg-h">
     <h2 id="cg-h" class="text-xl">{{ __('people.caregivers.title') }}</h2>
 
     @if (session('caregiver_status'))<p role="status" class="mt-3 rounded-card bg-grow-100 p-3 font-bold text-grow-800">{{ session('caregiver_status') }}</p>@endif
@@ -13,7 +13,7 @@
                     <span><span class="font-extrabold">{{ $g->user->name }}</span> @if ($g->user_id === $selfId)<span class="text-sm text-ink-muted">({{ __('portal.staff.you') }})</span>@endif
                         <span class="block text-sm text-ink-muted">{{ __('people.relationships.'.$g->relationship->value) }} · {{ $g->is_primary ? __('people.caregivers.role_guardian') : __('people.caregivers.role_helper') }}</span></span>
                     @if (! $g->is_primary && $g->user_id !== $selfId)
-                        <x-button type="button" variant="ghost" wire:click="remove({{ $g->id }})" wire:confirm="{{ __('people.caregivers.remove_confirm', ['name' => $g->user->name]) }}">{{ __('people.caregivers.remove') }}</x-button>
+                        <x-button type="button" variant="danger" wire:click="remove({{ $g->id }})" wire:confirm="{{ __('people.caregivers.remove_confirm', ['name' => $g->user->name]) }}">{{ __('people.caregivers.remove') }}</x-button>
                     @endif
                 </li>
             @endforeach
@@ -40,6 +40,6 @@
         @endif
     @else
         <p class="mt-2 max-w-2xl text-sm text-ink-muted">{{ trans_choice('people.caregivers.helper_view', $adultCount, ['count' => $adultCount]) }}</p>
-        <p class="mt-3"><x-button type="button" variant="secondary" wire:click="leave" wire:confirm="{{ __('people.caregivers.leave_confirm') }}">{{ __('people.caregivers.leave') }}</x-button></p>
+        <p class="mt-3"><x-button type="button" variant="danger" wire:click="leave" wire:confirm="{{ __('people.caregivers.leave_confirm') }}">{{ __('people.caregivers.leave') }}</x-button></p>
     @endif
 </section>

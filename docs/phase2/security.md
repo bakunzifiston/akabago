@@ -98,6 +98,7 @@ Extends `docs/phase1/security.md`. Phase 2A now stores real account data (names,
 | **Legal review** of consent model, notice wording, retention and data location (`legal-review.md`) | **Before any real child is registered** |
 | **Link-holder = guardian.** Whoever has the invitation link can accept it (no identity check). Single use, expiring, hashed and rate limited, but a forwarded email would work | Counsel decision L2 |
 | **Platform user administration:** suspend/reactivate/clear authenticator from the web, with re-entered password, fixed reasons, audit by code only. See `docs/phase2/user-administration.md` | Done |
+| **Demo seeder** refuses to run outside local/testing, is repeatable and non-destructive, uses a reserved address domain and unique per-account credentials in a git-ignored file. See `docs/demo-environment.md` | Done |
 | **Audit log viewer** for platform staff (read-only, filterable, itself audited). See `docs/phase2/user-administration.md` | Done |
 | **Security review 2** found and fixed 10 issues including a roster tamper hole and host-header link poisoning; see `docs/phase2/security-review-2.md`. Open: CSP reporting, independent pen test | Review by a third party before launch |
 | **Additional caregivers:** limited, revocable, notice acknowledged before access, paused (never transferred) if the primary guardian's account is closed, address erased on close, forwarded links useless; notice wording needs counsel. See `docs/phase2/caregivers.md` | Counsel review |

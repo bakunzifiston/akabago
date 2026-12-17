@@ -1,7 +1,7 @@
-<div>
+<div class="tone-magic">
     <x-flash />
     @include('curriculum.partials.tabs', ['active' => 'wording'])
-    <h1 class="mt-4 text-3xl">{{ __('curriculum.wording.title') }}</h1>
+    <h1 class="mt-4 text-3xl tn-ink">{{ __('curriculum.wording.title') }}</h1>
     <p class="mt-2 max-w-3xl text-ink-muted">{{ __('curriculum.wording.intro') }}</p>
     <div class="mt-4"><x-form.errors /></div>
 
@@ -22,7 +22,7 @@
             <div class="mt-6"><x-button type="button" variant="secondary" wire:click="approveAllShown" wire:confirm="{{ __('curriculum.wording.approve_all') }}?">{{ __('curriculum.wording.approve_all') }}</x-button></div>
             <ul class="mt-4 space-y-3">
                 @foreach ($rows as $label)
-                    <li class="rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5" wire:key="label-{{ $label->id }}">
+                    <li class="surface-row p-4" wire:key="label-{{ $label->id }}">
                         <p class="text-sm"><x-badge tone="learn">{{ __('curriculum.wording.types.'.$label->translatable_type) }}</x-badge> <strong>{{ $codes[$label->id] }}</strong></p>
                         @if ($english[$label->id] ?? null)<p class="mt-1 text-sm text-ink-muted">{{ __('curriculum.wording.english') }}: {{ $english[$label->id] }}</p>@endif
                         <label for="t-{{ $label->id }}" class="sr-only">{{ __('curriculum.wording.wording') }}</label>
@@ -45,7 +45,7 @@
     @elseif ($selected && $mode === 'missing')
         @forelse ($missing as $record)
             @php $key = $record['type'].':'.$record['id']; @endphp
-            <div class="mt-3 rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5" wire:key="missing-{{ $key }}">
+            <div class="mt-3 surface-row p-4" wire:key="missing-{{ $key }}">
                 <p class="text-sm"><x-badge tone="learn">{{ __('curriculum.wording.types.'.$record['type']) }}</x-badge> <strong>{{ $record['code'] }}</strong></p>
                 @if ($record['english'])<p class="mt-1 text-sm text-ink-muted">{{ __('curriculum.wording.english') }}: {{ $record['english'] }}</p>@endif
                 <label for="m-{{ $record['type'] }}-{{ $record['id'] }}" class="sr-only">{{ __('curriculum.wording.wording') }}</label>

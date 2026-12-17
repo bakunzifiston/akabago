@@ -1,6 +1,6 @@
-<div>
+<div class="tone-magic">
     <x-flash />
-    <h1 class="text-3xl">{{ __('portal.users.title') }}</h1>
+    <x-ui.page-header icon="user-cog" tone="magic">{{ __('portal.users.title') }}</x-ui.page-header>
     <p class="mt-2 max-w-3xl text-ink-muted">{{ __('portal.users.intro') }}</p>
 
     <div class="mt-6 flex flex-wrap items-end gap-3">
@@ -48,7 +48,7 @@
                 $school = ($staffRoles[$u->id] ?? collect())->map(fn ($m) => $m->school->name.' ('.__('portal.staff.types.'.$m->type->value).')')->all();
                 $isPlatform = $u->platformRoleAssignments->contains(fn ($a) => in_array($a->role->value, ['super_admin', 'platform_admin'], true));
             @endphp
-            <li class="rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5" wire:key="user-{{ $u->public_id }}">
+            <li class="surface-row p-4" wire:key="user-{{ $u->public_id }}">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="min-w-0">
                         <p class="font-extrabold">{{ $u->name }}

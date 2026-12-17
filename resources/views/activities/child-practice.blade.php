@@ -1,4 +1,4 @@
-<section class="rounded-card bg-white p-6 shadow-soft ring-1 ring-ink/5" aria-labelledby="practice-h">
+<section class="surface p-6" aria-labelledby="practice-h">
     <h2 id="practice-h" class="text-xl">{{ __('activities.practice.title') }}</h2>
     @if ($total === 0)
         <p class="mt-3 text-ink-muted">{{ __('activities.practice.none') }}</p>

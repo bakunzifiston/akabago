@@ -25,6 +25,8 @@ return [
         'users' => 'People',
         'audit' => 'Audit log',
         'notifications' => 'Notifications',
+        'reports' => 'Reports',
+        'account' => 'Account',
         'security' => 'Account security',
         'logout' => 'Sign out',
     ],
@@ -113,11 +115,23 @@ return [
     ],
 
     'home' => [
+        'subtitle' => 'Here is what needs you today.', 'quick' => 'Quick actions', 'view_all' => 'View all', 'attention' => 'Needs your attention',
+        'status' => ['draft' => 'Drafts', 'in_review' => 'In review', 'approved' => 'Approved', 'published' => 'Published'],
+        'platform_extra' => ['learners' => 'Learners in classes', 'classes' => 'Active classes', 'per_school' => 'Learners per school', 'recent' => 'Latest activity', 'recent_hint' => 'Newest entries of the audit trail'],
+        'content_extra' => ['status' => 'Content by stage', 'waiting' => 'Waiting for review', 'nothing_waiting' => 'Nothing is waiting for review.', 'review' => 'Review', 'version' => 'version :n'],
+        'school_extra' => ['per_class' => 'Learners per class', 'months' => 'Learners joining a class, by month', 'checklist_done' => 'All set up. Well done.'],
+        'teacher_extra' => ['learners' => 'Learners in your classes', 'classes' => 'Your classes'],
+        'family' => ['last_played' => 'Last played :date', 'never' => 'Not played yet', 'plays' => '{1} played once|[2,*] played :count times', 'limited' => 'Limited access', 'guardian' => 'Guardian', 'class' => ':class at :school', 'no_class' => 'Not in a class', 'open' => 'Open', 'learn' => 'Learn together', 'progress_hidden' => 'Practice history is not shared with you for this child.'],
+        'charts' => ['admins' => 'School administrators', 'teachers' => 'Teachers', 'families' => 'Families', 'waiting' => 'Waiting', 'joined' => 'Joined', 'declined' => 'Declined or cancelled', 'expired' => 'Expired', 'people' => 'Who uses AkabaGO', 'joined_trend' => 'Learners joining a class, by month', 'activity' => 'Activity in the audit trail, last 7 days', 'stage' => 'Content by stage', 'published' => 'Items published, by month', 'invitations' => 'Invitations to families', 'split' => 'Learners by class', 'plays' => 'Practice sessions, last 8 weeks'],
+        'notifications_panel' => 'Latest notifications', 'no_notifications' => 'No notifications yet.',
         'mfa_nudge' => 'Protect your account: set up an authenticator app so a stolen password alone is not enough.',
         'mfa_button' => 'Set it up',
         'empty' => 'There is nothing to show yet. If you were expecting access to a school or a child, ask your school administrator or the AkabaGO team.',
         'done' => 'Done', 'todo' => 'Still to do',
-        'guardian' => ['title' => 'Your children', 'open' => 'Open', 'learn' => 'Learn together', 'all' => 'All my children'],
+        'guardian' => [
+            'title' => 'Your children', 'open' => 'Open', 'learn' => 'Learn together', 'all' => 'All my children',
+            'empty_paused' => 'None of your children are available right now. Open My children to see why access is paused.',
+        ],
         'teacher' => ['title' => 'Your classes', 'roster' => 'Class list', 'learners' => '{0} no learners yet|{1} :count learner|[2,*] :count learners'],
         'school' => [
             'title' => 'Your school', 'classes' => 'Classes', 'teachers' => 'Teachers', 'enrolled' => 'Learners in classes', 'invited' => 'Invitations waiting',
@@ -131,6 +145,48 @@ return [
             'activities_published' => 'Activities published', 'open' => 'Open the content library',
         ],
         'platform' => ['title' => 'Platform', 'schools' => 'Active schools', 'accounts' => 'Active accounts', 'suspended' => 'Suspended accounts'],
+    ],
+
+    'nav_groups' => ['home' => 'Home', 'family' => 'My family', 'teaching' => 'Teaching', 'school' => 'School', 'content' => 'Library', 'platform' => 'Platform', 'account' => 'You'],
+
+    'roles' => [
+        'platform' => 'Platform administrator', 'content' => 'Content administrator', 'school' => 'School administrator', 'teacher' => 'Teacher',
+        'guardian' => 'Parent or guardian', 'caregiver' => 'Additional caregiver', 'member' => 'Member',
+    ],
+
+    'shell' => [
+        'open_menu' => 'Open the menu', 'close_menu' => 'Close the menu', 'collapse' => 'Collapse the sidebar', 'expand' => 'Expand the sidebar',
+        'main_nav' => 'Main navigation', 'breadcrumb' => 'Breadcrumb', 'home' => 'Home', 'user_menu' => 'Account menu', 'signed_in_as' => 'Signed in as',
+        'language' => 'Language', 'switch_school' => 'Switch school',
+    ],
+
+    'account' => [
+        'title' => 'My account',
+        'intro' => 'Your own details. Only you can change your password; nobody at AkabaGO can see it.',
+        'profile' => 'Profile', 'saved' => 'Saved.', 'email_hint' => 'This is how you sign in. Ask an administrator if it needs to change.',
+        'language' => 'Language of the website', 'language_hint' => 'Changes the language of menus and messages for you only.',
+        'password_title' => 'Change password', 'password_hint' => 'Changing your password signs you out on every other device.',
+        'current_password' => 'Current password', 'change_password' => 'Change password', 'password_changed' => 'Your password was changed. You were signed out on other devices.',
+    ],
+
+    'reports' => [
+        'title' => 'Reports',
+        'intro' => 'Plain counts of what exists. Each number is a count of real records, never an estimate. A CSV copy of each table can be downloaded.',
+        'platform_title' => 'All schools',
+        'school_title' => ':school in detail',
+        'download' => 'Download CSV',
+        'all_schools' => 'All schools',
+        'accounts' => ':active active accounts and :suspended suspended accounts on the platform.',
+        'by_class' => 'Learners by class',
+        'invitations' => 'Guardian invitations',
+        'months' => 'Learners joining a class, by month',
+        'of' => ':enrolled of :capacity',
+        'inv' => ['waiting' => 'Waiting', 'activated' => 'Accepted', 'declined' => 'Declined', 'cancelled' => 'Cancelled', 'expired' => 'Expired'],
+        'cols' => [
+            'school' => 'School', 'schools' => 'Schools', 'admins' => 'School administrators', 'teachers' => 'Teachers', 'classes' => 'Active classes',
+            'enrolled' => 'Learners in classes', 'families' => 'Families', 'invited' => 'Invitations waiting', 'class' => 'Class', 'teachers_names' => 'Teachers', 'capacity' => 'Capacity',
+        ],
+        'not_included' => 'Not included, on purpose: anything about a child\'s activity, answers or progress. Sharing that with schools needs a legal decision that has not been made yet.',
     ],
 
     'notifications' => [
@@ -209,13 +265,17 @@ return [
         'invite_hint' => 'Enter the teacher\'s own email address. Nothing about any child is shared.',
         'invite_button' => 'Send invitation',
         'invited' => 'Invitation sent.',
-        'fields' => ['name' => 'Full name', 'email' => 'Email address', 'type' => 'Role'],
+        'fields' => ['name' => 'Full name', 'email' => 'Email address', 'type' => 'Role', 'staff_number' => 'Staff number (optional)'],
         'end' => 'Remove from school',
         'end_confirm' => 'Remove :name from this school? They lose access straight away and leave their classes.',
         'ended' => 'The person has been removed from this school.',
         'cannot_end_self' => 'You cannot remove yourself. Ask another administrator.',
         'already_has_account' => 'This email address cannot be invited here. Ask a platform administrator for help.',
         'no_school' => 'No active school.',
+        'edit' => 'Edit details', 'save' => 'Save details', 'updated' => 'Details updated.', 'nothing_changed' => 'Nothing was changed.',
+        'edit_hint' => 'The email address is the person\'s sign-in and cannot be changed here.',
+        'name_shared' => 'This person\'s account is also used elsewhere (another school, a platform role or as a parent), so only a platform administrator can change their name. You can still change their staff number.',
+        'staff_number_format' => 'Use letters, digits and . _ / - only.',
         'too_many' => 'Too many invitations in the last hour. Please try again later.',
         'mail' => [
             'subject' => ':school has added you to AkabaGO',

@@ -6,6 +6,7 @@ namespace App\Modules\Schools\Livewire;
 
 use App\Modules\Schools\Actions\EndStaffMembership;
 use App\Modules\Schools\Actions\InviteStaffMember;
+use App\Modules\Schools\Actions\UpdateStaffMember;
 use App\Modules\Schools\Enums\MembershipType;
 use App\Modules\Schools\Livewire\Concerns\ActsInSchool;
 use App\Modules\Schools\Models\SchoolMembership;
@@ -14,6 +15,7 @@ use App\Support\Tenancy\CurrentSchool;
 use Illuminate\Contracts\View\View;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /** School administrators (and platform staff acting in a school): see staff, add a teacher, end a role. */
@@ -27,6 +29,14 @@ final class StaffPage extends Component
     public string $email = '';
 
     public string $type = 'teacher';
+
+    /** the membership being edited (set only by startEdit(), never by the browser) */
+    #[Locked]
+    public int $editingId = 0;
+
+    public string $edit_name = '';
+
+    public string $edit_staff_number = '';
 
     public function mount(): void
     {
@@ -47,6 +57,35 @@ final class StaffPage extends Component
         $this->type = 'teacher';
         $this->resetValidation();
         session()->now('status', __('portal.staff.invited'));
+    }
+
+    public function startEdit(int $membershipId): void
+    {
+        $this->guard();
+        $membership = SchoolMembership::query()->where('school_id', (int) app(CurrentSchool::class)->id())->with('user')->findOrFail($membershipId);
+        abort_unless($membership->type->value === 'teacher' || auth()->user()?->isPlatformStaff(), 403);
+
+        $this->editingId = $membership->id;
+        $this->edit_name = $membership->user->name;
+        $this->edit_staff_number = (string) $membership->staff_number;
+        $this->resetValidation();
+    }
+
+    public function cancelEdit(): void
+    {
+        $this->reset('editingId', 'edit_name', 'edit_staff_number');
+        $this->resetValidation();
+    }
+
+    public function saveEdit(UpdateStaffMember $action): void
+    {
+        $this->guard();
+        abort_if($this->editingId === 0, 404);
+
+        $changed = $action->handle(auth()->user(), $this->editingId, $this->edit_name, $this->edit_staff_number);
+
+        $this->cancelEdit();
+        session()->now('status', $changed === [] ? __('portal.staff.nothing_changed') : __('portal.staff.updated'));
     }
 
     public function end(int $membershipId, EndStaffMembership $action): void

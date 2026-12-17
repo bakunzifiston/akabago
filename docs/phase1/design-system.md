@@ -46,9 +46,11 @@ Landmarks (`header`, `nav`, `main`, `footer`), skip link, one `h1`, `lang` on `<
 
 No photographs or illustrations are used yet. The hero uses CSS letter tiles. Authentic illustrations of African children learning (per the brief) must be commissioned. The Kanyana story is text only for now and is labelled **"An illustrative story"** with a disclaimer that she is fictional.
 
-## Authenticated portals (later phases)
+## Authenticated portals
 
-Portals reuse these tokens and components but with calmer, role-appropriate layouts (parent: warm and simple; teacher: efficient; school and content admin: denser tables). Learner mode uses larger targets and audio-first screens. None of this exists yet.
+Portals reuse these tokens with calmer, role-appropriate layouts (parent: warm and simple; teacher: efficient; school and content admin: denser tables). Learner mode uses larger targets and audio-first screens.
+
+The signed-in shell (`x-layouts.portal`) is a collapsible sidebar with role-grouped navigation. Dashboard and reports widgets live under `resources/views/components/ui/` (`x-ui.stat`, `x-ui.panel`, `x-ui.bars`, `x-ui.columns`, `x-ui.empty`, `x-ui.avatar`) and Lucide icons via `x-icon`. Charts are CSP-safe SVG, not Chart.js.
 
 ## Phones (signed-in screens)
 
@@ -57,3 +59,41 @@ Verified with `scripts/e2e-mobile.mjs` (headless Chrome with mobile emulation; `
 - Plain text links inside cards and lists get extra vertical padding at 640px and below (one rule at the end of `resources/css/app.css`). Buttons and navigation pills already have `min-h-11` or more and are excluded.
 - The portal logo link is 44px tall.
 - Not covered by the script: very long names and emails (they wrap with `break-all` where it matters), landscape phones, and real devices. A script cannot judge whether a screen *feels* easy to use; the screenshots from `SHOTS_DIR` are for a human to review.
+
+## Portal shell and sign-in (UI modernisation)
+
+One shared shell for every signed-in role (`resources/views/components/layouts/portal.blade.php`), built from the same tokens and the official palette. No new colours were introduced.
+
+| Part | How it works |
+|------|--------------|
+| **Sidebar** | Grouped navigation with Lucide icons, an active marker and a role badge (Platform administrator, Content administrator, School administrator, Teacher, Parent or guardian, Additional caregiver). A collapsible column from 1024px (icons only, remembered in `localStorage`), a slide-in **drawer** with a backdrop below that. Items come from `PortalNavigation`, which uses the same authorisation rules as before; the server still authorises every page. |
+| **Header** | Menu or collapse button, breadcrumb (Home › page), notification bell with a count that is also read out to screen readers, EN/RW switch, and a user menu (account, security, sign out). The user menu is a `<details>` element, so it works without JavaScript. |
+| **Dashboards** | Per role, from real records only (`DashboardPanels`): KPI cards, small SVG charts (learners per school or class, learners joining by month, content by stage) drawn with attributes, not inline styles, and plain lists. Nothing about a child's answers or progress is shown to staff. Guardians and caregivers see their own children's practice count and last-played date (their right, and the caregiver only with `can_view_progress`). |
+| **Components** | `x-icon`, `x-ui.stat`, `x-ui.panel`, `x-ui.empty`, `x-ui.bars`, `x-ui.columns`, `x-ui.avatar`, `x-ui.alert`, `x-ui.submit`, `x-form.password`. |
+| **Icons** | [Lucide](https://lucide.dev) (ISC licence). `scripts/build-icons.mjs` copies only the icons we use from the `lucide-static` dev dependency into `resources/icons/lucide.php`; there is no runtime icon dependency. A test checks that every icon named in a view exists. |
+| **Sign-in** | Split screen: form on one side, the Kanyana-and-friend illustration, tagline and partner chips on the other (decorative, hidden on phones and tablets). Show/hide password button, remember-me, forgot-password link, inline error that marks the fields `aria-invalid`, a clear "working" state on submit, EN/RW switch. The same layout serves reset, two-factor, confirm-password and invitation pages. Authentication routes, protections and rules are untouched. |
+| **JavaScript** | Plain script on `data-` attributes (`app.js`), because the content security policy forbids inline handlers and Alpine expressions. Drawer: focus moves in and returns, Escape closes, backdrop click closes. Everything degrades without JavaScript. |
+
+Verified by `tests/Feature/Portal/ShellAndAuthUiTest.php` and, in a real browser, `scripts/e2e-ui.mjs` (202 checks: every role at 1280, 820 and 390px; drawer, collapse and remember, user menu, Escape, finger-sized links, no sideways scroll, keyboard skip link, login error and password toggle). Screenshots are written to `docs/ui-review/`.
+
+Not covered: the children's learner area (`components/layouts/learner.blade.php`) keeps its existing friendly design; real devices; a formal contrast audit (colours come from the contrast-checked tokens); screen-reader testing by a person.
+
+## Colour, charts and module pages (second UI pass)
+
+**Tones.** Every colour use in the portal goes through a *tone* class (`tone-brand`, `-grow`, `-sun`, `-coral`, `-learn`, `-magic`, `-bloom`) that sets
+`--tn-tint`, `--tn-ink`, `--tn-solid`, `--tn-on` and `--tn-deep` from the official palette. Helpers: `.tn-tint`, `.tn-solid`, `.tn-ink`, `.tn-top`, `.tn-left`.
+Nothing outside the palette is introduced. Solid tiles pair `--tn-solid` with `--tn-on` (white or ink) chosen for contrast.
+
+**Sidebar.** Deep-navy gradient; each item has a coloured icon tile (`.nav-icon`, tone per route in `PortalNavigation`); the role badge sits in a card; group labels are tinted.
+
+**Dashboards.** `x-ui.hero` (coloured welcome banner with Kanyana), `x-ui.stat` (tinted icon tile, coloured top edge), `x-ui.panel` (tone edge and icon chip).
+
+**Charts** (all SVG, no inline styles, so the strict CSP holds; each has an `aria-label` and a text alternative):
+`x-ui.donut` (pie/donut with a text legend), `x-ui.trend` (line + area, tooltips, screen-reader table), `x-ui.spark` (tiny trend for a card), `x-ui.bars` (`tone="rainbow"` cycles palette colours).
+Only real counts are charted. Staff and platform dashboards never chart a child's results; a guardian's weekly practice sparkline appears only where `can_view_progress` is set.
+
+**Module pages and forms.** `x-ui.page-header` (icon tile + h1) opens each page; the page root carries a tone class. `.surface` is a card/form with a tone bar on top;
+`.surface-row` is a list row with a tone bar on the left. Fields (`.field-control`) are tinted with a coloured border and a blue focus ring; labels are bolder; errors carry an icon;
+tables get tinted headers and striped rows (never applied to `.sr-only` tables). Button variants: primary, secondary, accent (yellow), success (green, for publish), danger (red outline, for end/remove/withdraw), ghost.
+
+Not done: the modal for destructive confirmations (still the browser's own prompt), a formal contrast audit of every tone pairing, real-device and screen-reader testing, and the learner (child) screens, which keep their own design.

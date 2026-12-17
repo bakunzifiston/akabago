@@ -1,7 +1,7 @@
-<div>
+<div class="tone-magic">
     <x-flash />
     @include('curriculum.partials.tabs', ['active' => 'manage'])
-    <h1 class="mt-4 text-3xl">{{ __('curriculum.manage.title') }}</h1>
+    <h1 class="mt-4 text-3xl tn-ink">{{ __('curriculum.manage.title') }}</h1>
     <p class="mt-2 max-w-3xl text-ink-muted">{{ __('curriculum.manage.intro') }}</p>
     <div class="mt-4"><x-form.errors /></div>
 
@@ -10,7 +10,7 @@
         <section aria-labelledby="src-h" class="space-y-4">
             <h2 id="src-h" class="text-xl">{{ __('curriculum.manage.sources') }}</h2>
             @forelse ($sources as $doc)
-                <div class="rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5" wire:key="doc-{{ $doc->public_id }}">
+                <div class="surface-row p-4" wire:key="doc-{{ $doc->public_id }}">
                     <p class="font-extrabold">{{ $doc->title }}</p>
                     <p class="text-sm text-ink-muted">{{ $doc->issuer }} · {{ $doc->edition }}@if ($doc->year) · {{ $doc->year }}@endif</p>
                     @if ($doc->isReviewed())
@@ -28,7 +28,7 @@
                 <p class="text-ink-muted">{{ __('curriculum.manage.no_sources') }}</p>
             @endforelse
 
-            <form wire:submit="createSource" class="space-y-3 rounded-card bg-white p-5 shadow-soft ring-1 ring-ink/5">
+            <form wire:submit="createSource" class="space-y-3 surface p-5">
                 <h3 class="text-lg">{{ __('curriculum.manage.add_source') }}</h3>
                 <x-form.field for="doc_title" :label="__('curriculum.manage.doc.title')"><x-form.input id="doc_title" wire:model="doc_title" required /></x-form.field>
                 <x-form.field for="doc_issuer" :label="__('curriculum.manage.doc.issuer')"><x-form.input id="doc_issuer" wire:model="doc_issuer" required /></x-form.field>
@@ -46,7 +46,7 @@
         <section aria-labelledby="fw-h" class="space-y-4">
             <h2 id="fw-h" class="text-xl">{{ __('curriculum.manage.frameworks') }}</h2>
             @forelse ($frameworks as $fw)
-                <div class="rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5" wire:key="fw-{{ $fw->public_id }}">
+                <div class="surface-row p-4" wire:key="fw-{{ $fw->public_id }}">
                     <p class="flex flex-wrap items-center gap-2 font-extrabold">{{ $fw->name }} · {{ $fw->version }}
                         <x-badge :tone="$fw->status === 'active' ? 'brand' : ($fw->status === 'draft' ? 'sun' : 'coral')">{{ __('curriculum.browser.status.'.$fw->status) }}</x-badge>
                         <x-badge :tone="$fw->precedence === 'primary' ? 'brand' : 'learn'">{{ __('curriculum.manage.precedences.'.$fw->precedence) }}</x-badge></p>
@@ -70,7 +70,7 @@
                 <p class="text-ink-muted">{{ __('curriculum.manage.no_frameworks') }}</p>
             @endforelse
 
-            <form wire:submit="createFramework" class="space-y-3 rounded-card bg-white p-5 shadow-soft ring-1 ring-ink/5">
+            <form wire:submit="createFramework" class="space-y-3 surface p-5">
                 <h3 class="text-lg">{{ __('curriculum.manage.add_framework') }}</h3>
                 <x-form.field for="fw_name" :label="__('curriculum.manage.fw.name')"><x-form.input id="fw_name" wire:model="fw_name" required /></x-form.field>
                 <x-form.field for="fw_issuer" :label="__('curriculum.manage.fw.issuer')"><x-form.input id="fw_issuer" wire:model="fw_issuer" required /></x-form.field>

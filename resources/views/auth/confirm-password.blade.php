@@ -1,14 +1,14 @@
 <x-layouts.auth :title="__('auth.confirm.title')">
-    <h1 class="text-2xl">{{ __('auth.confirm.title') }}</h1>
-    <form method="POST" action="{{ route('password.confirm.store') }}" class="mt-6 space-y-5">
+    <h1 class="text-3xl">{{ __('auth.confirm.title') }}</h1>
+    <form method="POST" action="{{ route('password.confirm.store') }}" class="mt-6 space-y-5" data-loading-form novalidate>
         @csrf
         @if ($errors->any())
-            <div role="alert" class="rounded-control bg-coral-100 p-3 font-bold text-coral-700">{{ $errors->first() }}</div>
+            <x-ui.alert>{{ $errors->first() }}</x-ui.alert>
         @endif
         <div>
             <label for="password" class="mb-1 block font-bold">{{ __('auth.fields.password') }}</label>
-            <x-form.input id="password" name="password" type="password" required autofocus autocomplete="current-password" />
+            <x-form.password id="password" required autofocus />
         </div>
-        <x-button type="submit" class="w-full">{{ __('auth.confirm.submit') }}</x-button>
+        <x-ui.submit>{{ __('auth.confirm.submit') }}</x-ui.submit>
     </form>
 </x-layouts.auth>

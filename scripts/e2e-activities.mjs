@@ -8,7 +8,7 @@
 //   php artisan serve --port=8765
 //   node scripts/e2e-activities.mjs     (from the project root)
 //
-// Environment: E2E_BASE_URL (default http://127.0.0.1:8765)   CHROME_PATH (default: macOS Google Chrome)
+// Environment: E2E_BASE_URL (default http://127.0.0.1:8001)   CHROME_PATH (default: macOS Google Chrome)
 // Local environment only. Creates one FICTIONAL item per run (it stays in the dev database). Requires Node 22+.
 import { spawn } from 'node:child_process';
 import { rmSync } from 'node:fs';
@@ -31,7 +31,7 @@ const send=(method,params={})=>new Promise(r=>{const i=++id;pend.set(i,r);ws.sen
 const ev=async x=>{const r=await send('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:true}); return r.result?.value;};
 await send('Page.enable');
 ws.addEventListener('message',e=>{const m=JSON.parse(e.data); if(m.method==='Page.javascriptDialogOpening'){ send('Page.handleJavaScriptDialog',{accept:true}); }});await send('Runtime.enable');await send('Network.enable');
-const BASE=process.env.E2E_BASE_URL ?? 'http://127.0.0.1:8765';
+const BASE=process.env.E2E_BASE_URL ?? 'http://127.0.0.1:8001';
 const go=async p=>{await send('Page.navigate',{url:BASE+p}); await sleep(1800);};
 const text=()=>ev('document.body.innerText');
 const path=()=>ev('location.pathname');

@@ -1,14 +1,14 @@
-<div>
+<div class="tone-learn">
     <x-flash />
 
-    <h1 class="text-3xl">{{ __('portal.years.title') }}</h1>
+    <x-ui.page-header icon="calendar-range" tone="learn">{{ __('portal.years.title') }}</x-ui.page-header>
     <p class="mt-2 max-w-2xl text-ink-muted">{{ __('portal.years.intro') }}</p>
 
     <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_28rem]">
         <section aria-labelledby="list-h">
             <h2 id="list-h" class="mb-3 text-xl">{{ __('portal.years.list_title') }}</h2>
             @forelse ($years as $year)
-                <div class="mb-3 rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5">
+                <div class="mb-3 surface-row p-4">
                     <p class="flex flex-wrap items-center gap-2 font-extrabold">{{ $year->name }}
                         @if ($year->is_current)<x-badge tone="brand">{{ __('portal.years.current') }}</x-badge>@endif</p>
                     <p class="text-sm text-ink-muted">{{ $year->starts_on->format('Y-m-d') }} – {{ $year->ends_on->format('Y-m-d') }}</p>
@@ -26,7 +26,7 @@
         </section>
 
         @if ($canManage)
-            <section aria-labelledby="create-h" class="h-fit rounded-card bg-white p-6 shadow-soft ring-1 ring-ink/5">
+            <section aria-labelledby="create-h" class="h-fit surface p-6">
                 <h2 id="create-h" class="text-xl">{{ __('portal.years.create_title') }}</h2>
                 <form wire:submit="create" class="mt-4 space-y-4">
                     <x-form.field for="name" :label="__('portal.years.fields.name')"><x-form.input id="name" wire:model="name" required /></x-form.field>

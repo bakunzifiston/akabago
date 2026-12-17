@@ -48,7 +48,7 @@ const submitCreate=()=>ev(`[...document.querySelectorAll('form')].find(f=>f.getA
 const A=process.env.E2E_ADMIN ?? 'admin-one@example.test';
 await login(A); await go('/app/school/staff');
 ok('the staff page opens for a school administrator', (await path())==='/app/school/staff' && !(await forbidden()), await path());
-ok('the menu has a Staff entry', await ev(`[...document.querySelectorAll('header nav a')].some(a=>a.getAttribute('href')?.endsWith('/app/school/staff'))`));
+ok('the menu has a Staff entry', await ev(`[...document.querySelectorAll('#app-sidebar nav a')].some(a=>a.getAttribute('href')?.endsWith('/app/school/staff'))`));
 ok('the admin role is not offered to a school administrator', !(await ev(`!!document.querySelector('#type')`)));
 const email=`e2e-teacher-${Date.now()}@example.test`;
 const submit=()=>ev(`[...document.querySelectorAll('form')].find(f=>f.getAttribute('wire:submit')==='invite').querySelector('button[type=submit]').click(); 1`);
@@ -60,7 +60,7 @@ await setField('#name','Again'); await setField('#email',email); await submit();
 ok('inviting the same address again is refused', (await text()).toLowerCase().includes('cannot be invited here'));
 const own=await ev(`[...document.querySelectorAll('li')].filter(l=>l.innerText.includes('(you)')).map(l=>!!l.querySelector('button')).join()`);
 ok('there is no remove button next to yourself', own==='false', own);
-await ev(`[...document.querySelectorAll('li')].find(l=>l.innerText.includes('${email}')).querySelector('button').click(); 1`); await sleep(2000);
+await ev(`[...document.querySelectorAll('li')].find(l=>l.innerText.includes('${email}')).querySelectorAll('button')[0].parentElement.querySelectorAll('button').length && [...[...document.querySelectorAll('li')].find(l=>l.innerText.includes('${email}')).querySelectorAll('button')].find(b=>(b.getAttribute('wire:click')||'').startsWith('end(')).click(); 1`); await sleep(2000);
 ok('removing the teacher works and they disappear from the list', !(await text()).includes(email) && (await text()).toLowerCase().includes('removed from this school'));
 ok('no 5xx responses and no JavaScript errors', failedReq.length===0 && errors.length===0, [...failedReq,...errors].join(' | '));
 const bad=results.filter(r=>r.startsWith('FAIL')); console.log(`\n${results.length-bad.length}/${results.length} passed`);

@@ -28,7 +28,14 @@ return [
         'password' => 'Ijambobanga',
     ],
 
+    'show_password' => 'Erekana ijambobanga',
+    'hide_password' => 'Hisha ijambobanga',
+    'working' => 'Tegereza…',
+
     'login' => [
+        'welcome' => 'Murakaza neza yongeye',
+        'subtitle' => 'Injira mu kazi kawe kuri AkabaGO.',
+        'secure_note' => 'Kwinjira kwawe kurinzwe. Ntituzigera tugaragaza cyangwa twohereza ijambobanga ryawe.',
         'title' => 'Injira',
         'remember' => 'Nzirikana kuri iki gikoresho',
         'submit' => 'Injira',

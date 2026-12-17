@@ -1,11 +1,11 @@
 <x-layouts.auth :title="__('auth.two_factor.title')">
-    <h1 class="text-2xl">{{ __('auth.two_factor.title') }}</h1>
+    <h1 class="text-3xl">{{ __('auth.two_factor.title') }}</h1>
     <p class="mt-2 text-ink-muted">{{ __('auth.two_factor.intro') }}</p>
 
-    <form method="POST" action="{{ route('two-factor.login.store') }}" class="mt-6 space-y-5">
+    <form method="POST" action="{{ route('two-factor.login.store') }}" class="mt-6 space-y-5" data-loading-form novalidate>
         @csrf
         @if ($errors->any())
-            <div role="alert" class="rounded-control bg-coral-100 p-3 font-bold text-coral-700">{{ $errors->first() }}</div>
+            <x-ui.alert>{{ $errors->first() }}</x-ui.alert>
         @endif
         <div>
             <label for="code" class="mb-1 block font-bold">{{ __('auth.two_factor.code') }}</label>
@@ -18,7 +18,7 @@
                 <x-form.input id="recovery_code" name="recovery_code" type="text" autocomplete="off" />
             </div>
         </details>
-        <x-button type="submit" class="w-full">{{ __('auth.two_factor.submit') }}</x-button>
+        <x-ui.submit>{{ __('auth.two_factor.submit') }}</x-ui.submit>
     </form>
-    <p class="mt-6 text-center"><a href="{{ route('login') }}" class="font-bold text-brand-800 underline underline-offset-4">{{ __('auth.back_to_login') }}</a></p>
+    <p class="mt-6"><a href="{{ route('login') }}" class="inline-flex min-h-11 items-center gap-2 font-bold text-brand-700 hover:underline"><x-icon name="chevron-left" class="size-4" />{{ __('auth.back_to_login') }}</a></p>
 </x-layouts.auth>

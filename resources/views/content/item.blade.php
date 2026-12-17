@@ -1,7 +1,7 @@
-<div>
+<div class="tone-bloom">
     <x-flash />
     <p><a href="{{ route('content.library') }}" class="font-bold text-brand-800 underline underline-offset-4">← {{ __('content.library.title') }}</a></p>
-    <h1 class="mt-2 text-3xl">{{ $item->content_code }} <x-badge tone="learn" class="align-middle">{{ __('content.types.'.$item->item_type) }}</x-badge></h1>
+    <h1 class="mt-2 text-3xl tn-ink">{{ $item->content_code }} <x-badge tone="learn" class="align-middle">{{ __('content.types.'.$item->item_type) }}</x-badge></h1>
     <div class="mt-4"><x-form.errors /></div>
 
     <nav aria-label="{{ __('content.item.versions') }}" class="mt-4 flex flex-wrap gap-2">
@@ -24,7 +24,7 @@
                 <x-button type="button" variant="secondary" wire:click="returnToDraft">{{ __('content.item.return') }}</x-button>
             @endif
             @if ($version->status === 'approved')
-                <x-button type="button" wire:click="publish" wire:confirm="{{ __('content.item.publish_confirm') }}">{{ __('content.item.publish') }}</x-button>
+                <x-button type="button" variant="success" wire:click="publish" wire:confirm="{{ __('content.item.publish_confirm') }}">{{ __('content.item.publish') }}</x-button>
                 <x-button type="button" variant="secondary" wire:click="returnToDraft">{{ __('content.item.return') }}</x-button>
             @endif
             @if ($version->status === 'published')<x-button type="button" variant="secondary" wire:click="retire" wire:confirm="{{ __('content.item.retire_confirm') }}">{{ __('content.item.retire') }}</x-button>@endif
@@ -38,7 +38,7 @@
         <section aria-labelledby="w-h" class="space-y-4">
             <h2 id="w-h" class="text-xl">{{ __('content.item.wording') }}</h2>
             @forelse ($version->translations as $t)
-                <div class="rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5" wire:key="tr-{{ $t->id }}">
+                <div class="surface-row p-4" wire:key="tr-{{ $t->id }}">
                     <p class="flex flex-wrap items-center gap-2 font-extrabold">{{ $t->title }} <x-badge tone="learn">{{ $t->locale }}</x-badge>
                         <x-badge :tone="$t->reviewed ? 'brand' : 'sun'">{{ $t->reviewed ? __('content.item.reviewed') : __('content.item.unreviewed') }}</x-badge></p>
                     @if ($t->body)<p class="mt-1 whitespace-pre-line">{{ $t->body }}</p>@endif
@@ -62,7 +62,7 @@
                 @if ($languages->isEmpty())
                     <p class="rounded-card bg-sun-100 p-4">{{ __('content.item.no_content_languages') }}</p>
                 @else
-                    <form wire:submit="saveTranslation" class="space-y-3 rounded-card bg-white p-5 shadow-soft ring-1 ring-ink/5">
+                    <form wire:submit="saveTranslation" class="space-y-3 surface p-5">
                         <x-form.field for="tr_locale" :label="__('content.item.language')"><x-form.select id="tr_locale" wire:model="tr_locale" required><option value="">{{ __('portal.select') }}</option>@foreach ($languages as $l)<option value="{{ $l->code }}">{{ $l->name_native }}</option>@endforeach</x-form.select></x-form.field>
                         <x-form.field for="tr_title" :label="__('content.item.title')"><x-form.input id="tr_title" wire:model="tr_title" required maxlength="200" /></x-form.field>
                         <x-form.field for="tr_body" :label="__('content.item.body')"><x-form.input id="tr_body" wire:model="tr_body" /></x-form.field>
@@ -78,7 +78,7 @@
             <div class="space-y-3">
                 <h2 class="text-xl">{{ __('content.item.media') }}</h2>
                 @forelse ($version->assets as $a)
-                    <div class="flex gap-4 rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5" wire:key="asset-{{ $a->id }}">
+                    <div class="flex gap-4 surface-row p-4" wire:key="asset-{{ $a->id }}">
                         @if ($a->role === 'image')<img src="{{ route('media.show', $a->asset->public_id) }}" alt="{{ $a->alt_text }}" class="size-20 rounded-control object-cover" loading="lazy">
                         @else<audio controls preload="none" src="{{ route('media.show', $a->asset->public_id) }}" class="max-w-full"></audio>@endif
                         <div class="text-sm">
@@ -92,7 +92,7 @@
                 @endforelse
 
                 @if ($editable)
-                    <form wire:submit="uploadMedia" class="space-y-3 rounded-card bg-white p-5 shadow-soft ring-1 ring-ink/5">
+                    <form wire:submit="uploadMedia" class="space-y-3 surface p-5">
                         <label for="upload" class="block font-bold">{{ __('content.item.upload') }}</label>
                         <input id="upload" type="file" wire:model="upload" accept="image/png,image/jpeg,image/webp,audio/mpeg,audio/ogg,audio/wav,audio/mp4" class="block w-full text-sm">
                         <p class="text-xs text-ink-muted">{{ __('content.item.upload_hint') }}</p>
@@ -108,7 +108,7 @@
             <div class="space-y-3">
                 <h2 class="text-xl">{{ __('content.item.skills') }}</h2>
                 @if ($editable)
-                    <form wire:submit="saveSkills" class="space-y-2 rounded-card bg-white p-5 shadow-soft ring-1 ring-ink/5">
+                    <form wire:submit="saveSkills" class="space-y-2 surface p-5">
                         @forelse ($skills as $s)
                             <label class="flex min-h-9 items-start gap-3"><input type="checkbox" wire:model="skill_ids" value="{{ $s['id'] }}" class="mt-1 size-5 shrink-0 rounded border-ink/40 text-brand-700"> <span>{{ $s['label'] }}</span></label>
                         @empty

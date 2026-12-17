@@ -1,13 +1,13 @@
-<div>
+<div class="tone-brand">
     <x-flash />
 
-    <h1 class="text-3xl">{{ __('portal.classes.title') }}</h1>
+    <x-ui.page-header icon="school" tone="brand">{{ __('portal.classes.title') }}</x-ui.page-header>
 
     <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_24rem]">
         <section aria-labelledby="list-h">
             <h2 id="list-h" class="mb-3 text-xl">{{ __('portal.classes.list_title') }}</h2>
             @forelse ($classes as $class)
-                <div class="mb-3 rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5" wire:key="class-{{ $class->public_id }}">
+                <div class="mb-3 surface-row p-4" wire:key="class-{{ $class->public_id }}">
                     <p class="font-extrabold"><a href="{{ route('people.class', $class->public_id) }}" class="underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-800">{{ $class->name }}</a>@if ($class->stream) · {{ $class->stream }}@endif</p>
                     <p class="text-sm text-ink-muted">{{ $class->gradeLevel->name }} · {{ $class->academicYear->name }}@if ($class->capacity) · {{ __('portal.classes.capacity_of', ['count' => $class->capacity]) }}@endif</p>
 
@@ -34,7 +34,7 @@
         </section>
 
         @if ($canManage)
-            <section aria-labelledby="create-h" class="h-fit rounded-card bg-white p-6 shadow-soft ring-1 ring-ink/5">
+            <section aria-labelledby="create-h" class="h-fit surface p-6">
                 <h2 id="create-h" class="text-xl">{{ __('portal.classes.create_title') }}</h2>
 
                 @if ($years->isEmpty())

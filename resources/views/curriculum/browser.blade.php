@@ -1,5 +1,5 @@
-<div>
-    <h1 class="text-3xl">{{ __('curriculum.browser.title') }}</h1>
+<div class="tone-magic">
+    <x-ui.page-header icon="book-open" tone="magic">{{ __('curriculum.browser.title') }}</x-ui.page-header>
     <p class="mt-2 max-w-2xl text-ink-muted">{{ __('curriculum.browser.intro') }}</p>
     @if ($canManage)<p class="mt-2"><a href="{{ route('curriculum.manage') }}" class="font-bold text-brand-800 underline underline-offset-4">{{ __('curriculum.browser.manage_link') }}</a></p>@endif
 
@@ -30,7 +30,7 @@
         <div class="mt-8 space-y-6">
             @forelse ($areas as $area)
                 @php $a = $area->label($locale); @endphp
-                <section class="rounded-card bg-white p-6 shadow-soft ring-1 ring-ink/5" aria-labelledby="area-{{ $area->id }}">
+                <section class="surface p-6" aria-labelledby="area-{{ $area->id }}">
                     <h2 id="area-{{ $area->id }}" class="text-xl">{{ $a['text'] }}
                         @unless ($a['reviewed'])<span class="ml-2 align-middle text-xs font-bold text-coral-700">({{ __('curriculum.browser.unreviewed') }})</span>@endunless</h2>
                     <p class="text-sm text-ink-muted">{{ $area->domain }}@if ($area->official_code) · {{ __('curriculum.browser.official_code') }}: {{ $area->official_code }}@endif</p>

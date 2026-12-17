@@ -1,12 +1,12 @@
-<div>
+<div class="tone-sun">
     <x-flash />
 
-    <h1 class="text-3xl">{{ __('portal.my_classes.title') }}</h1>
+    <x-ui.page-header icon="graduation-cap" tone="sun">{{ __('portal.my_classes.title') }}</x-ui.page-header>
     <p class="mt-2 max-w-2xl text-ink-muted">{{ __('portal.my_classes.intro') }}</p>
 
     <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @forelse ($classes as $class)
-            <li class="rounded-card bg-white p-5 shadow-soft ring-1 ring-ink/5">
+            <li class="surface p-5">
                 <p class="text-lg font-extrabold"><a href="{{ route('people.class', $class->public_id) }}" class="underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-800">{{ $class->name }}</a>@if ($class->stream) · {{ $class->stream }}@endif</p>
                 <p class="text-sm text-ink-muted">{{ $class->gradeLevel->name }} · {{ $class->academicYear->name }}</p>
             </li>

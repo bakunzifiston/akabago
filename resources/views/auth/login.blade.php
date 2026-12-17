@@ -1,28 +1,33 @@
 <x-layouts.auth :title="__('auth.login.title')">
-    <h1 class="text-2xl">{{ __('auth.login.title') }}</h1>
+    <h1 class="text-3xl">{{ __('auth.login.welcome') }}</h1>
+    <p class="mt-2 text-ink-muted">{{ __('auth.login.subtitle') }}</p>
 
-    <form method="POST" action="{{ route('login.store') }}" class="mt-6 space-y-5">
+    <form method="POST" action="{{ route('login.store') }}" class="mt-8 space-y-5" data-loading-form novalidate>
         @csrf
 
         @if ($errors->any())
-            <div role="alert" class="rounded-control bg-coral-100 p-3 font-bold text-coral-700">{{ $errors->first() }}</div>
+            <x-ui.alert id="login-error">{{ $errors->first() }}</x-ui.alert>
         @endif
 
         <div>
             <label for="email" class="mb-1 block font-bold">{{ __('auth.fields.email') }}</label>
-            <x-form.input id="email" name="email" type="email" :value="old('email')" required autofocus autocomplete="username" />
+            <x-form.input id="email" name="email" type="email" :value="old('email')" required autofocus autocomplete="username" inputmode="email"
+                          :aria-invalid="$errors->any() ? 'true' : null" :aria-describedby="$errors->any() ? 'login-error' : null" class="aria-[invalid=true]:ring-coral-500" />
         </div>
         <div>
-            <label for="password" class="mb-1 block font-bold">{{ __('auth.fields.password') }}</label>
-            <x-form.input id="password" name="password" type="password" required autocomplete="current-password" />
+            <div class="mb-1 flex items-center justify-between gap-3">
+                <label for="password" class="block font-bold">{{ __('auth.fields.password') }}</label>
+                <a href="{{ route('password.request') }}" class="inline-flex min-h-11 items-center text-sm font-bold text-brand-700 hover:underline">{{ __('auth.login.forgot') }}</a>
+            </div>
+            <x-form.password id="password" :invalid="$errors->any()" :describedby="$errors->any() ? 'login-error' : null" />
         </div>
-        <label class="flex min-h-11 items-center gap-3 font-bold">
+        <label class="flex min-h-11 cursor-pointer items-center gap-3 font-bold">
             <input type="checkbox" name="remember" class="size-5 rounded border-ink/40 text-brand-700">
             {{ __('auth.login.remember') }}
         </label>
 
-        <x-button type="submit" class="w-full">{{ __('auth.login.submit') }}</x-button>
+        <x-ui.submit>{{ __('auth.login.submit') }}</x-ui.submit>
     </form>
 
-    <p class="mt-6 text-center"><a href="{{ route('password.request') }}" class="font-bold text-brand-800 underline underline-offset-4">{{ __('auth.login.forgot') }}</a></p>
+    <p class="mt-8 flex items-start gap-2 rounded-card bg-surface p-4 text-sm text-ink-muted"><x-icon name="lock-keyhole" class="mt-0.5 size-4 shrink-0" />{{ __('auth.login.secure_note') }}</p>
 </x-layouts.auth>

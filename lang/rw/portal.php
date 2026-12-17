@@ -28,6 +28,8 @@ return [
         'users' => 'Abantu',
         'audit' => 'Igenzura',
         'notifications' => 'Ubutumwa',
+        'reports' => 'Raporo',
+        'account' => 'Konti yanjye',
         'my_classes' => 'Amakalasi yanjye',
         'security' => 'Umutekano wa konti',
         'logout' => 'Sohoka',
@@ -117,11 +119,23 @@ return [
     ],
 
     'home' => [
+        'subtitle' => 'Dore ibigukeneye uyu munsi.', 'quick' => 'Ibikorwa byihuse', 'view_all' => 'Reba byose', 'attention' => 'Bigukeneye',
+        'status' => ['draft' => 'Ibitarangira', 'in_review' => 'Birasuzumwa', 'approved' => 'Byemejwe', 'published' => 'Byatangajwe'],
+        'platform_extra' => ['learners' => 'Abanyeshuri mu mashuri', 'classes' => 'Amashuri akora', 'per_school' => 'Abanyeshuri ku ishuri', 'recent' => 'Ibya vuba', 'recent_hint' => 'Inyandiko nshya z\'igenzura'],
+        'content_extra' => ['status' => 'Ibikubiyemo ku cyiciro', 'waiting' => 'Bitegereje gusuzumwa', 'nothing_waiting' => 'Nta kintu gitegereje gusuzumwa.', 'review' => 'Suzuma', 'version' => 'verisiyo :n'],
+        'school_extra' => ['per_class' => 'Abanyeshuri ku ishuri', 'months' => 'Abanyeshuri binjira mu ishuri, ku kwezi', 'checklist_done' => 'Byose byateguwe. Mwakoze.'],
+        'teacher_extra' => ['learners' => 'Abanyeshuri mu mashuri yawe', 'classes' => 'Amashuri yawe'],
+        'family' => ['last_played' => 'Yakinnye bwa nyuma :date', 'never' => 'Ntarakina', 'plays' => '{1} yakinnye rimwe|[2,*] yakinnye inshuro :count', 'limited' => 'Uburenganzira buto', 'guardian' => 'Umubyeyi', 'class' => ':class kuri :school', 'no_class' => 'Ntari mu ishuri', 'open' => 'Fungura', 'learn' => 'Twigire hamwe', 'progress_hidden' => 'Amateka y\'imikino ntagusangizwa kuri uyu mwana.'],
+        'charts' => ['admins' => 'Abayobozi b’amashuri', 'teachers' => 'Abarimu', 'families' => 'Imiryango', 'waiting' => 'Birategerejwe', 'joined' => 'Bamaze kwinjira', 'declined' => 'Byanzwe cyangwa byahagaritswe', 'expired' => 'Byararangiye', 'people' => 'Ukoresha AkabaGO', 'joined_trend' => 'Abanyeshuri binjira mu ishuri, ku kwezi', 'activity' => 'Ibikorwa mu gitabo cy’igenzura, iminsi 7', 'stage' => 'Ibikubiyemo ku rwego', 'published' => 'Ibyasohotse, ku kwezi', 'invitations' => 'Ubutumire ku miryango', 'split' => 'Abanyeshuri ku ishuri', 'plays' => 'Imyitozo, ibyumweru 8'],
+        'notifications_panel' => 'Ubutumwa bwa vuba', 'no_notifications' => 'Nta butumwa buraboneka.',
         'mfa_nudge' => 'Rinda konti yawe: shyiraho porogaramu y\'ubwirinzi kugira ngo ijambobanga ryibwe ritaba ryonyine ryemerewe.',
         'mfa_button' => 'Yishyireho',
         'empty' => 'Nta kintu cyo kwerekana ubu. Niba wari witeze kubona ishuri cyangwa umwana, saba umuyobozi w\'ishuri cyangwa ikipe ya AkabaGO.',
         'done' => 'Byakozwe', 'todo' => 'Biracyakenewe',
-        'guardian' => ['title' => 'Abana bawe', 'open' => 'Fungura', 'learn' => 'Twigire hamwe', 'all' => 'Abana banjye bose'],
+        'guardian' => [
+            'title' => 'Abana bawe', 'open' => 'Fungura', 'learn' => 'Twigire hamwe', 'all' => 'Abana banjye bose',
+            'empty_paused' => 'Nta mwana wawe uboneka ubu. Fungura Abana banjye kugira ngo urebe impamvu uburenganzira buhagaritswe.',
+        ],
         'teacher' => ['title' => 'Amashuri yawe', 'roster' => 'Urutonde rw\'ishuri', 'learners' => '{0} nta munyeshuri uraboneka|{1} umunyeshuri :count|[2,*] abanyeshuri :count'],
         'school' => [
             'title' => 'Ishuri ryawe', 'classes' => 'Amashuri', 'teachers' => 'Abarimu', 'enrolled' => 'Abanyeshuri mu mashuri', 'invited' => 'Ubutumire bukitegerejwe',
@@ -135,6 +149,48 @@ return [
             'activities_published' => 'Imikino yatangajwe', 'open' => 'Fungura isomero ry\'ibikubiyemo',
         ],
         'platform' => ['title' => 'Porogaramu', 'schools' => 'Amashuri akora', 'accounts' => 'Konti zikora', 'suspended' => 'Konti zahagaritswe'],
+    ],
+
+    'nav_groups' => ['home' => 'Ahabanza', 'family' => 'Umuryango wanjye', 'teaching' => 'Kwigisha', 'school' => 'Ishuri', 'content' => 'Isomero', 'platform' => 'Porogaramu', 'account' => 'Wowe'],
+
+    'roles' => [
+        'platform' => 'Umuyobozi wa porogaramu', 'content' => 'Umuyobozi w\'ibikubiyemo', 'school' => 'Umuyobozi w\'ishuri', 'teacher' => 'Umwarimu',
+        'guardian' => 'Umubyeyi cyangwa umurezi', 'caregiver' => 'Undi muntu ufasha', 'member' => 'Umunyamuryango',
+    ],
+
+    'shell' => [
+        'open_menu' => 'Fungura menyu', 'close_menu' => 'Funga menyu', 'collapse' => 'Gabanya urutonde rw\'ibumoso', 'expand' => 'Tangura urutonde rw\'ibumoso',
+        'main_nav' => 'Urutonde nyamukuru', 'breadcrumb' => 'Inzira y\'urupapuro', 'home' => 'Ahabanza', 'user_menu' => 'Menyu ya konti', 'signed_in_as' => 'Winjiye nka',
+        'language' => 'Ururimi', 'switch_school' => 'Hindura ishuri',
+    ],
+
+    'account' => [
+        'title' => 'Konti yanjye',
+        'intro' => 'Ibisobanuro byawe bwite. Ni wowe wenyine ushobora guhindura ijambobanga ryawe; nta muntu kuri AkabaGO ushobora kuribona.',
+        'profile' => 'Umwirondoro', 'saved' => 'Byabitswe.', 'email_hint' => 'Iyi ni yo ukoresha winjira. Saba umuyobozi niba igomba guhinduka.',
+        'language' => 'Ururimi rw\'urubuga', 'language_hint' => 'Rihindura ururimi rw\'ibikubiyemo n\'ubutumwa kuri wowe gusa.',
+        'password_title' => 'Hindura ijambobanga', 'password_hint' => 'Guhindura ijambobanga bigusohora ku zindi telefoni cyangwa mudasobwa zose.',
+        'current_password' => 'Ijambobanga risanzwe', 'change_password' => 'Hindura ijambobanga', 'password_changed' => 'Ijambobanga ryawe ryahindutse. Wasohowe ku zindi telefoni cyangwa mudasobwa.',
+    ],
+
+    'reports' => [
+        'title' => 'Raporo',
+        'intro' => 'Imibare yoroshye y\'ibiriho. Buri mubare ubarwa mu nyandiko nyazo, ntabwo ari ikigereranyo. Ushobora gukuramo kopi ya CSV ya buri mbonerahamwe.',
+        'platform_title' => 'Amashuri yose',
+        'school_title' => ':school mu buryo burambuye',
+        'download' => 'Kuramo CSV',
+        'all_schools' => 'Amashuri yose',
+        'accounts' => 'Konti :active zikora na konti :suspended zahagaritswe kuri porogaramu.',
+        'by_class' => 'Abanyeshuri ku ishuri',
+        'invitations' => 'Ubutumire bw\'ababyeyi',
+        'months' => 'Abanyeshuri binjira mu ishuri, ku kwezi',
+        'of' => ':enrolled kuri :capacity',
+        'inv' => ['waiting' => 'Bitegerejwe', 'activated' => 'Bwemewe', 'declined' => 'Bwanzwe', 'cancelled' => 'Bwahagaritswe', 'expired' => 'Bwararangiye'],
+        'cols' => [
+            'school' => 'Ishuri', 'schools' => 'Amashuri', 'admins' => 'Abayobozi b\'ishuri', 'teachers' => 'Abarimu', 'classes' => 'Amashuri akora',
+            'enrolled' => 'Abanyeshuri mu mashuri', 'families' => 'Imiryango', 'invited' => 'Ubutumire bukitegerejwe', 'class' => 'Ishuri', 'teachers_names' => 'Abarimu', 'capacity' => 'Ubushobozi',
+        ],
+        'not_included' => 'Ntibirimo ku bushake: icyerekeye ibikorwa, ibisubizo cyangwa iterambere ry\'umwana. Kubisangiza amashuri bisaba icyemezo cy\'amategeko kitarafatwa.',
     ],
 
     'notifications' => [
@@ -213,13 +269,17 @@ return [
         'invite_hint' => 'Andika imeri bwite y\'umwarimu. Nta makuru y\'umwana asangizwa.',
         'invite_button' => 'Ohereza ubutumire',
         'invited' => 'Ubutumire bwoherejwe.',
-        'fields' => ['name' => 'Amazina yombi', 'email' => 'Aderesi ya imeri', 'type' => 'Inshingano'],
+        'fields' => ['name' => 'Amazina yombi', 'email' => 'Aderesi ya imeri', 'type' => 'Inshingano', 'staff_number' => 'Nimero y\'ubukozi (si ngombwa)'],
         'end' => 'Mukure ku ishuri',
         'end_confirm' => 'Mukure :name kuri iri shuri? Ahita atakaza uburenganzira kandi ava mu mashuri yigishaga.',
         'ended' => 'Uwo muntu yakuwe kuri iri shuri.',
         'cannot_end_self' => 'Ntushobora kwikura. Saba undi muyobozi.',
         'already_has_account' => 'Iyi aderesi ntishobora gutumirwa hano. Saba umuyobozi wa porogaramu kugufasha.',
         'no_school' => 'Nta shuri rikora.',
+        'edit' => 'Hindura ibisobanuro', 'save' => 'Bika ibisobanuro', 'updated' => 'Ibisobanuro byavuguruwe.', 'nothing_changed' => 'Nta kintu cyahindutse.',
+        'edit_hint' => 'Aderesi ya imeri ni yo yo kwinjira kandi ntishobora guhindurirwa hano.',
+        'name_shared' => 'Konti y\'uyu muntu ikoreshwa n\'ahandi (irindi shuri, inshingano ya porogaramu cyangwa nk\'umubyeyi), bityo umuyobozi wa porogaramu ni we wenyine ushobora guhindura izina. Ushobora guhindura nimero ye y\'ubukozi.',
+        'staff_number_format' => 'Koresha inyuguti, imibare na . _ / - gusa.',
         'too_many' => 'Ubutumire bwabaye bwinshi mu isaha ishize. Ongera ugerageze nyuma.',
         'mail' => [
             'subject' => ':school ryagushyize kuri AkabaGO',

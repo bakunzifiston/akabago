@@ -1,8 +1,8 @@
-<div>
+<div class="tone-brand">
     <x-flash />
 
     <p><a href="{{ route('schools.classes') }}" class="font-bold text-brand-800 underline underline-offset-4">← {{ __('portal.nav.classes') }}</a></p>
-    <h1 class="mt-2 text-3xl">{{ $class->name }}@if ($class->stream) · {{ $class->stream }}@endif</h1>
+    <h1 class="mt-2 text-3xl tn-ink">{{ $class->name }}@if ($class->stream) · {{ $class->stream }}@endif</h1>
     <p class="text-ink-muted">{{ $class->gradeLevel->name }} · {{ $class->academicYear->name }}</p>
 
     <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_26rem]">
@@ -10,14 +10,14 @@
             <h2 id="learners-h" class="mb-3 text-xl">{{ __('people.class.learners') }}</h2>
             <p class="mb-3 text-sm text-ink-muted">{{ __('people.class.learners_note') }}</p>
             @forelse ($learners as $learner)
-                <div class="mb-2 rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5">{{ $learner->display_name }}</div>
+                <div class="mb-2 surface-row p-4">{{ $learner->display_name }}</div>
             @empty
                 <p class="rounded-card bg-white p-6 text-ink-muted ring-1 ring-ink/5">{{ __('people.class.no_learners') }}</p>
             @endforelse
         </section>
 
         <section aria-labelledby="invite-h" class="h-fit space-y-6">
-            <div class="rounded-card bg-white p-6 shadow-soft ring-1 ring-ink/5">
+            <div class="surface p-6">
                 <h2 id="invite-h" class="text-xl">{{ __('people.class.invite_title') }}</h2>
                 <p class="mt-2 text-sm text-ink-muted">{{ __('people.class.invite_note') }}</p>
                 <form wire:submit="invite" class="mt-4 space-y-4">
@@ -29,7 +29,7 @@
             <div>
                 <h3 class="mb-2 text-lg">{{ __('people.class.invitations') }}</h3>
                 @forelse ($invitations as $invitation)
-                    <div class="mb-2 rounded-card bg-white p-4 text-sm shadow-soft ring-1 ring-ink/5" wire:key="inv-{{ $invitation->public_id }}">
+                    <div class="mb-2 surface-row p-4 text-sm" wire:key="inv-{{ $invitation->public_id }}">
                         <p class="flex flex-wrap items-center justify-between gap-2">
                             <span class="font-extrabold">{{ $invitation->reference_code }}</span>
                             <x-badge :tone="match ($invitation->status) { 'invited' => 'sun', 'activated' => 'brand', default => 'coral' }">{{ __('people.status.'.$invitation->status) }}</x-badge>

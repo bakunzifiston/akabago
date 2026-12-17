@@ -45,3 +45,97 @@ if (header) {
 document.querySelectorAll('details.nav-menu a').forEach((a) =>
     a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
 );
+
+// ---- Portal shell -----------------------------------------------------------------------------------------------
+// Plain JavaScript on data attributes (no inline handlers: the content security policy forbids them). The page is fully
+// usable without it: links work, the menu is a <details>, and the sidebar is simply visible on large screens.
+
+const sidebar = document.querySelector('[data-sidebar]');
+if (sidebar) {
+    const backdrop = document.querySelector('[data-drawer-backdrop]');
+    const opener = document.querySelector('[data-sidebar-open]');
+    const collapser = document.querySelector('[data-sidebar-collapse]');
+    const wide = window.matchMedia('(min-width: 1024px)');
+    let lastFocus = null;
+
+    const setOpen = (open) => {
+        sidebar.dataset.open = open ? 'true' : 'false';
+        if (backdrop) backdrop.hidden = !open;
+        opener?.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.classList.toggle('overflow-hidden', open && !wide.matches);
+
+        if (open) {
+            lastFocus = document.activeElement;
+            sidebar.querySelector('a, button')?.focus();
+        } else if (lastFocus instanceof HTMLElement) {
+            lastFocus.focus();
+            lastFocus = null;
+        }
+    };
+
+    opener?.addEventListener('click', () => setOpen(true));
+    backdrop?.addEventListener('click', () => setOpen(false));
+    sidebar.querySelector('[data-sidebar-close]')?.addEventListener('click', () => setOpen(false));
+    sidebar.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => { if (!wide.matches) setOpen(false); }));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sidebar.dataset.open === 'true') setOpen(false); });
+    wide.addEventListener('change', () => { if (wide.matches) setOpen(false); });
+
+    // Desktop: collapse to icons, remembered between visits.
+    const syncCollapse = () => {
+        const collapsed = document.documentElement.dataset.sidebar === 'collapsed';
+        if (collapser) {
+            const label = collapsed ? collapser.dataset.labelExpand : collapser.dataset.labelCollapse;
+            collapser.setAttribute('aria-label', label ?? '');
+            collapser.setAttribute('aria-pressed', collapsed ? 'true' : 'false');
+        }
+    };
+    collapser?.addEventListener('click', () => {
+        const collapsed = document.documentElement.dataset.sidebar === 'collapsed';
+        if (collapsed) delete document.documentElement.dataset.sidebar;
+        else document.documentElement.dataset.sidebar = 'collapsed';
+        try { localStorage.setItem('akabago.sidebar', collapsed ? 'expanded' : 'collapsed'); } catch (e) { /* private mode: not remembered */ }
+        syncCollapse();
+    });
+    syncCollapse();
+}
+
+// The account menu is a <details>: close it when clicking elsewhere or pressing Escape.
+document.addEventListener('click', (e) => {
+    document.querySelectorAll('details.user-menu[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('details.user-menu[open]').forEach((d) => { d.removeAttribute('open'); d.querySelector('summary')?.focus(); });
+});
+
+// ---- Forms: password visibility and a clear "working" state --------------------------------------------------------
+document.addEventListener('click', (e) => {
+    const btn = e.target instanceof Element ? e.target.closest('[data-toggle-password]') : null;
+    if (!btn) return;
+    const input = document.getElementById(btn.getAttribute('data-toggle-password') ?? '');
+    if (!(input instanceof HTMLInputElement)) return;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    btn.setAttribute('aria-label', show ? (btn.dataset.labelHide ?? '') : (btn.dataset.labelShow ?? ''));
+    btn.querySelector('[data-icon-show]')?.classList.toggle('hidden', show);
+    btn.querySelector('[data-icon-hide]')?.classList.toggle('hidden', !show);
+});
+
+document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-loading-form') || e.defaultPrevented) return;
+    const button = form.querySelector('button[type=submit]');
+    if (!(button instanceof HTMLButtonElement)) return;
+    button.setAttribute('aria-busy', 'true');
+    button.classList.add('is-loading');
+    const label = button.querySelector('[data-label]');
+    if (label && button.dataset.loadingText) label.textContent = button.dataset.loadingText;
+    // Disabled on the next tick, so the browser still submits the form (and its remembered value) normally.
+    setTimeout(() => { button.disabled = true; }, 0);
+});
+// A page restored from the back/forward cache must not stay stuck in "working".
+window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    document.querySelectorAll('button.is-loading').forEach((b) => { b.disabled = false; b.classList.remove('is-loading'); b.removeAttribute('aria-busy'); });
+});

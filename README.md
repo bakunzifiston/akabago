@@ -72,7 +72,7 @@ Optional: load clearly labelled DEMO schools, staff and classes (local and testi
 php artisan db:seed --class=DevelopmentSeeder
 ```
 
-To try the guardian journey: `php artisan akabago:dev-invite "DEMO Class One-A" --email=parent@example.test` prints an invitation link (local only; the email itself is queued, so run `php artisan queue:work` to have it written to the log, or set a real mailer and verify it with `php artisan akabago:mail-test`; see `docs/phase2/email-delivery.md`). Then sign in at `/login` with `admin-one@example.test`, `teacher-one@example.test` or `platform@example.test` (password `demo-password-123`). Create a real administrator with `php artisan akabago:create-admin you@yourdomain.rw --name="Your Name"`, which prints a one-time link instead of a password.
+To try every role on your own machine, run `php artisan db:seed --class=DemoSeeder` (local only; repeatable; never touches real data) and read `docs/demo-accounts.md` (generated, git-ignored) for the logins; see `docs/demo-environment.md`. Create a real administrator with `php artisan akabago:create-admin you@yourdomain.rw --name="Your Name"`, which prints a one-time link instead of a password.
 
 Then open http://127.0.0.1:8765 . You are redirected to `/en` or `/rw`. Use `npm run dev` instead of `npm run build` for hot reload. A developer-only style guide is at `/en/design-system` (local and testing environments only).
 

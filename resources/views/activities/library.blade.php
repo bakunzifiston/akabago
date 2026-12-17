@@ -1,11 +1,11 @@
-<div>
+<div class="tone-coral">
     <x-flash />
-    <h1 class="text-3xl">{{ __('activities.library.title') }}</h1>
+    <x-ui.page-header icon="puzzle" tone="coral">{{ __('activities.library.title') }}</x-ui.page-header>
     <p class="mt-2 max-w-3xl text-ink-muted">{{ __('activities.library.intro') }}</p>
     <div class="mt-4"><x-form.errors /></div>
 
     @if ($canManage)
-        <form wire:submit="create" class="mt-6 flex flex-wrap items-end gap-3 rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5">
+        <form wire:submit="create" class="mt-6 flex flex-wrap items-end gap-3 surface-row p-4">
             <x-form.field for="activity_type" :label="__('activities.library.new')">
                 <x-form.select id="activity_type" wire:model="activity_type" required><option value="">{{ __('portal.select') }}</option>@foreach ($types as $t)<option value="{{ $t->key() }}">{{ __($t->label()) }}</option>@endforeach</x-form.select>
             </x-form.field>
@@ -16,7 +16,7 @@
     <ul class="mt-6 grid gap-3">
         @forelse ($activities as $a)
             @php $latest = $a->versions->first(); $title = $latest?->translations->first()?->title; @endphp
-            <li class="rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5" wire:key="act-{{ $a->public_id }}">
+            <li class="surface-row p-4" wire:key="act-{{ $a->public_id }}">
                 <p class="flex flex-wrap items-center gap-2 font-extrabold">
                     <a href="{{ route('activities.editor', $a->public_id) }}" class="underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-800">{{ $title ?? $a->activity_code }}</a>
                     <x-badge tone="learn">{{ __('activities.types.'.$a->activity_type) }}</x-badge>

@@ -1,12 +1,12 @@
 <x-layouts.auth :title="__('auth.reset.title')">
-    <h1 class="text-2xl">{{ __('auth.reset.title') }}</h1>
+    <h1 class="text-3xl">{{ __('auth.reset.title') }}</h1>
 
-    <form method="POST" action="{{ route('password.update') }}" class="mt-6 space-y-5">
+    <form method="POST" action="{{ route('password.update') }}" class="mt-6 space-y-5" data-loading-form novalidate>
         @csrf
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
         @if ($errors->any())
-            <div role="alert" class="rounded-control bg-coral-100 p-3 font-bold text-coral-700">{{ $errors->first() }}</div>
+            <x-ui.alert>{{ $errors->first() }}</x-ui.alert>
         @endif
 
         <div>
@@ -15,14 +15,14 @@
         </div>
         <div>
             <label for="password" class="mb-1 block font-bold">{{ __('auth.reset.new_password') }}</label>
-            <x-form.input id="password" name="password" type="password" required autocomplete="new-password" />
+            <x-form.password id="password" autocomplete="new-password" required />
             <p class="mt-1 text-sm text-ink-muted">{{ __('auth.reset.hint') }}</p>
         </div>
         <div>
             <label for="password_confirmation" class="mb-1 block font-bold">{{ __('auth.reset.confirm') }}</label>
-            <x-form.input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password" />
+            <x-form.password id="password_confirmation" autocomplete="new-password" required />
         </div>
 
-        <x-button type="submit" class="w-full">{{ __('auth.reset.submit') }}</x-button>
+        <x-ui.submit>{{ __('auth.reset.submit') }}</x-ui.submit>
     </form>
 </x-layouts.auth>
