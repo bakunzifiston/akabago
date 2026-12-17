@@ -9,8 +9,10 @@ use App\Modules\Content\Models\ContentItem;
 use App\Modules\Content\Models\ContentItemVersion;
 use App\Modules\Content\Models\ContentTranslation;
 use App\Modules\Content\Models\ContentVersionAsset;
+use App\Modules\Identity\Enums\PlatformRole;
 use App\Modules\Identity\Models\User;
 use App\Support\Audit\AuditLogger;
+use App\Support\Notifications\Notifier;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -22,7 +24,7 @@ final class AdvanceContentVersion
 {
     use GuardsContent;
 
-    public function __construct(private readonly AuditLogger $audit) {}
+    public function __construct(private readonly AuditLogger $audit, private readonly Notifier $notifier) {}
 
     public function submit(User $actor, ContentItemVersion $version): ContentItemVersion
     {
@@ -41,6 +43,15 @@ final class AdvanceContentVersion
 
         $version->forceFill(['status' => ContentItemVersion::IN_REVIEW, 'submitted_by_user_id' => $actor->id, 'submitted_at' => now()])->save();
         $this->audit->record('content_version.submitted', $version, actorUserId: $actor->id);
+
+        // Tell everyone who could review it (never the people who wrote or submitted it: they may not approve).
+        $involved = array_filter([$version->created_by_user_id, $actor->id, ...ContentTranslation::query()->where('content_item_version_id', $version->id)->pluck('last_edited_by_user_id')->all()]);
+        $this->notifier->send(
+            User::query()->where('status', User::STATUS_ACTIVE)->whereNotIn('id', $involved)
+                ->whereHas('platformRoleAssignments', fn ($q) => $q->whereIn('role', [PlatformRole::ContentAdmin->value, PlatformRole::SuperAdmin->value]))->get(),
+            'content.review_requested',
+            $this->itemParams($version),
+        );
 
         return $version;
     }
@@ -80,6 +91,8 @@ final class AdvanceContentVersion
         $version->forceFill(['status' => ContentItemVersion::APPROVED, 'approved_by_user_id' => $approver->id, 'approved_at' => now()])->save();
         $this->audit->record('content_version.approved', $version, actorUserId: $approver->id);
 
+        $this->notifier->send(User::query()->whereIn('id', array_filter([$version->created_by_user_id, $version->submitted_by_user_id]))->whereKeyNot($approver->id)->get(), 'content.approved', $this->itemParams($version));
+
         return $version;
     }
 
@@ -88,6 +101,8 @@ final class AdvanceContentVersion
     {
         $this->authorizeManage($actor);
         $this->requireStatus($version, [ContentItemVersion::IN_REVIEW, ContentItemVersion::APPROVED]);
+
+        $submitter = $version->submitted_by_user_id;
 
         DB::transaction(function () use ($actor, $version): void {
             // Reviews are cleared while still in review (the only state in which that is allowed), then the status moves.
@@ -100,6 +115,8 @@ final class AdvanceContentVersion
             $version->forceFill(['status' => ContentItemVersion::DRAFT, 'submitted_by_user_id' => null, 'submitted_at' => null, 'approved_by_user_id' => null, 'approved_at' => null])->save();
             $this->audit->record('content_version.returned_to_draft', $version, actorUserId: $actor->id);
         });
+
+        $this->notifier->send(User::query()->whereIn('id', array_filter([$version->created_by_user_id, $submitter]))->whereKeyNot($actor->id)->get(), 'content.returned', $this->itemParams($version));
 
         return $version;
     }
@@ -173,5 +190,13 @@ final class AdvanceContentVersion
 
             return $new;
         });
+    }
+
+    /** @return array<string, string> */
+    private function itemParams(ContentItemVersion $version): array
+    {
+        $item = ContentItem::query()->findOrFail($version->content_item_id);
+
+        return ['item' => $item->public_id, 'code' => (string) $item->content_code, 'version' => (string) $version->version_no];
     }
 }

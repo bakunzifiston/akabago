@@ -8,17 +8,27 @@
 |--------------------------------------------------------------------------
 | AkabaGO design tokens
 |--------------------------------------------------------------------------
-| Brand colours come from the brand brief. Because the raw brand colours do not
-| all pass WCAG AA contrast for text, each colour has a scale and a documented
-| role (docs/phase1/design-system.md). Measured contrast ratios:
+| The OFFICIAL brand palette (source of truth, supplied by the brand owner):
+|   Primary Blue #2563EB, Success Green #16A34A, Discovery Yellow #F59E0B, Energy Orange #F97316,
+|   Deep Navy #0F172A. Supporting: Sky Blue #38BDF8, Creative Purple #8B5CF6, Soft Pink #F9A8D4,
+|   Warm Cream #FFF7E6. Neutrals: Background #F8FAFC, White, Secondary Text #64748B, Borders #E2E8F0.
 |
-|   white on brand-500 (#159B62)   3.56  -> NOT for body text; fills, large display text, icons
-|   white on brand-700 (#0F7A4D)   5.37  -> buttons and text links
-|   white on learn-700 (#3F63AD)   5.83  -> blue buttons and text
-|   ink on sun-500 (#F5BD45)       7.75  -> yellow is always a FILL with dark text
-|   ink on coral-500 (#F28C68)     5.52  -> coral is always a FILL with dark text
-|   ink on white / cream          13.3 / 12.7
-|   ink-muted on white / cream     6.5 / 6.2
+| Each colour has a scale; the official value is the "500" step (brand-600 for the blue, see below)
+| and the darker steps exist so text and buttons stay readable. Measured contrast ratios:
+|
+|   white on brand-600 (#2563EB)   5.17  -> buttons and links (the official Primary Blue)
+|   white on brand-700 (#1D4ED8)   6.70  -> hover / pressed
+|   white on grow-500 (#16A34A)    3.30  -> NOT for text. Fills with dark text, icons, large display only
+|   white on grow-700 (#166534)    7.13  -> green text
+|   ink on sun-500 (#F59E0B)       8.31  -> yellow is always a FILL with dark text
+|   ink on coral-500 (#F97316)     6.37  -> orange is always a FILL with dark text
+|   ink on learn-500 (#38BDF8)     8.33  -> sky blue is a FILL; learn-700 (#0369A1) is the text shade (5.93 white)
+|   ink on bloom-300 (#F9A8D4)     9.84  -> pink is a FILL with dark text
+|   white on magic-600 (#7C3AED)   5.70, magic-500 (#8B5CF6) only 4.23 -> use 600+ for text/buttons
+|   ink on white                  17.85
+|   secondary #64748B on white     4.76, on surface 4.55, on cream 4.46 (just under AA).
+|        => body copy on tinted/cream areas uses ink-muted (#475569, 7.1:1), a darker slate of the same hue;
+|           #64748B stays available as `secondary` for white/surface backgrounds and large text.
 |
 | Never use sun-* or coral-* (500 or lighter) as text colour on a light background.
 */
@@ -26,57 +36,112 @@
     --font-sans: 'Nunito Variable', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto,
         'Helvetica Neue', Arial, sans-serif;
 
-    /* Growth green: progress, confidence, hope */
-    --color-brand-50: #eaf6f0;
-    --color-brand-100: #d2ede0;
-    --color-brand-200: #a7dbc1;
-    --color-brand-300: #6fc29a;
-    --color-brand-400: #3bad7c;
-    --color-brand-500: #159b62;
-    --color-brand-600: #118352;
-    --color-brand-700: #0f7a4d;
-    --color-brand-800: #0c6b43;
-    --color-brand-900: #0a4e32;
-    --color-brand-950: #072f20;
+    /* Primary Blue (#2563EB = brand-500). Actions, links, trust. White text works from 500 up. */
+    --color-brand-50: #eff6ff;
+    --color-brand-100: #dbeafe;
+    --color-brand-200: #bfdbfe;
+    --color-brand-300: #93c5fd;
+    --color-brand-400: #3b82f6;
+    --color-brand-500: #2563eb;
+    --color-brand-600: #1d4ed8;
+    --color-brand-700: #1e40af;
+    --color-brand-800: #1e3a8a;
+    --color-brand-900: #172554;
+    --color-brand-950: #0f172a;
 
-    /* Discovery yellow: curiosity, optimism. Fill only. */
-    --color-sun-50: #fff9ec;
-    --color-sun-100: #fcefc9;
-    --color-sun-200: #fadf9b;
-    --color-sun-300: #f8d16f;
-    --color-sun-400: #f7c75a;
-    --color-sun-500: #f5bd45;
-    --color-sun-600: #d99a1c;
-    --color-sun-700: #8a5a00;
+    /* Success Green (#16A34A = grow-500): progress, growth, "done". */
+    --color-grow-50: #f0fdf4;
+    --color-grow-100: #dcfce7;
+    --color-grow-200: #bbf7d0;
+    --color-grow-300: #86efac;
+    --color-grow-400: #4ade80;
+    --color-grow-500: #16a34a;
+    --color-grow-600: #15803d;
+    --color-grow-700: #166534;
+    --color-grow-800: #14532d;
 
-    /* Playful coral: warmth, creativity. Fill only (700 is the text-safe shade). */
-    --color-coral-50: #fef3ee;
-    --color-coral-100: #fde4da;
-    --color-coral-200: #f9c9b5;
-    --color-coral-300: #f6ad90;
-    --color-coral-500: #f28c68;
-    --color-coral-600: #e06f47;
-    --color-coral-700: #b4532f;
+    /* Discovery Yellow (#F59E0B): curiosity, optimism. Fill only. */
+    --color-sun-50: #fffbeb;
+    --color-sun-100: #fef3c7;
+    --color-sun-200: #fde68a;
+    --color-sun-300: #fcd34d;
+    --color-sun-400: #fbbf24;
+    --color-sun-500: #f59e0b;
+    --color-sun-600: #d97706;
+    --color-sun-700: #92400e;
 
-    /* Learning blue: trust, exploration */
-    --color-learn-50: #eef2fa;
-    --color-learn-100: #e4ebf8;
-    --color-learn-200: #c4d2ef;
-    --color-learn-300: #9db4e0;
-    --color-learn-500: #5c80c9;
-    --color-learn-600: #4b6fb9;
-    --color-learn-700: #3f63ad;
-    --color-learn-800: #324e8a;
+    /* Energy Orange (#F97316): warmth, energy. Fill only (700 is the text-safe shade). */
+    --color-coral-50: #fff7ed;
+    --color-coral-100: #ffedd5;
+    --color-coral-200: #fed7aa;
+    --color-coral-300: #fdba74;
+    --color-coral-500: #f97316;
+    --color-coral-600: #ea580c;
+    --color-coral-700: #9a3412;
+
+    /* Sky Blue (#38BDF8): calm exploration. 500 is a fill; 700 is the text/button shade. */
+    --color-learn-50: #f0f9ff;
+    --color-learn-100: #e0f2fe;
+    --color-learn-200: #bae6fd;
+    --color-learn-300: #7dd3fc;
+    --color-learn-500: #38bdf8;
+    --color-learn-600: #0ea5e9;
+    --color-learn-700: #0369a1;
+    --color-learn-800: #075985;
+
+    /* Creative Purple (#8B5CF6): imagination, stories. Text/buttons from 600. */
+    --color-magic-50: #f5f3ff;
+    --color-magic-100: #ede9fe;
+    --color-magic-200: #ddd6fe;
+    --color-magic-300: #c4b5fd;
+    --color-magic-500: #8b5cf6;
+    --color-magic-600: #7c3aed;
+    --color-magic-700: #6d28d9;
+
+    /* Soft Pink (#F9A8D4): gentle, caring. Fill only (700 is the text-safe shade). */
+    --color-bloom-50: #fdf2f8;
+    --color-bloom-100: #fce7f3;
+    --color-bloom-200: #fbcfe8;
+    --color-bloom-300: #f9a8d4;
+    --color-bloom-700: #be185d;
 
     /* Text and surfaces */
-    --color-ink: #17352b;
-    --color-ink-muted: #4a6359;
-    --color-cream: #fff9ec;
+    --color-ink: #0f172a; /* Deep Navy */
+    --color-ink-muted: #475569; /* AA-safe body copy on any surface */
+    --color-secondary: #64748b; /* official Secondary Text: white/surface backgrounds, large text */
+    --color-cream: #fff7e6; /* Warm Cream */
+    --color-surface: #f8fafc; /* Main Background */
+    --color-line: #e2e8f0; /* Borders */
 
     --radius-card: 1.25rem;
     --radius-control: 0.75rem;
 
     --shadow-soft: 0 1px 2px rgb(23 53 43 / 0.06), 0 8px 24px -8px rgb(23 53 43 / 0.12);
+    --shadow-lift: 0 2px 4px rgb(23 53 43 / 0.06), 0 18px 40px -12px rgb(23 53 43 / 0.22);
+    --radius-blob: 2.5rem;
+
+    --animate-float: float 7s ease-in-out infinite;
+    --animate-float-slow: float 10s ease-in-out infinite;
+    --animate-wiggle: wiggle 3.2s ease-in-out infinite;
+    --animate-pop: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    --animate-swap: swap 0.45s ease-out both;
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    @keyframes wiggle {
+        0%, 100% { transform: rotate(-3deg); }
+        50% { transform: rotate(3deg); }
+    }
+    @keyframes pop {
+        0% { transform: scale(0.6); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes swap {
+        0% { transform: translateY(12px); opacity: 0; }
+        100% { transform: none; opacity: 1; }
+    }
 }
 
 @layer base {
@@ -134,4 +199,170 @@ details.nav-menu > summary {
 }
 details.nav-menu > summary::-webkit-details-marker {
     display: none;
+}
+
+/*
+| Scroll animations. Content is visible by default; app.js adds .js to <html> only when it runs, so
+| nothing is ever hidden without JavaScript, and reduced-motion users see everything at once.
+|   .reveal / .reveal-left / .reveal-right / .reveal-zoom   one block entering
+|   .stagger                                                children enter one after another
+|   .pop-in                                                 icons that bounce in with their card
+| No inline styles are used (the Content Security Policy forbids them): delays come from nth-child.
+*/
+.js .reveal,
+.js .reveal-left,
+.js .reveal-right,
+.js .reveal-zoom {
+    opacity: 0;
+    transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.js .reveal { transform: translateY(28px); }
+.js .reveal-left { transform: translateX(-48px); }
+.js .reveal-right { transform: translateX(48px); }
+.js .reveal-zoom { transform: scale(0.88); }
+.js .reveal.is-in,
+.js .reveal-left.is-in,
+.js .reveal-right.is-in,
+.js .reveal-zoom.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+.js .stagger > * {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.js .stagger.is-in > * {
+    opacity: 1;
+    transform: none;
+}
+.js .stagger.is-in > :nth-child(1) { transition-delay: 0ms; }
+.js .stagger.is-in > :nth-child(2) { transition-delay: 90ms; }
+.js .stagger.is-in > :nth-child(3) { transition-delay: 180ms; }
+.js .stagger.is-in > :nth-child(4) { transition-delay: 270ms; }
+.js .stagger.is-in > :nth-child(5) { transition-delay: 360ms; }
+.js .stagger.is-in > :nth-child(6) { transition-delay: 450ms; }
+/* After the entrance, hover effects must not inherit the stagger delay. */
+.js .stagger.done > * {
+    transition-delay: 0ms;
+    transition-duration: 0.25s;
+}
+
+.js .pop-in {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+}
+.js .is-in .pop-in,
+.js .pop-in.is-in {
+    animation: pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.25s both;
+}
+
+/* Hero entrance plays on load (pure CSS; fills "both" so it never leaves content hidden). */
+@keyframes rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero-in > * { animation: rise 0.7s ease-out both; }
+    .hero-in > :nth-child(2) { animation-delay: 0.08s; }
+    .hero-in > :nth-child(3) { animation-delay: 0.16s; }
+    .hero-in > :nth-child(4) { animation-delay: 0.24s; }
+    .hero-in > :nth-child(5) { animation-delay: 0.32s; }
+    .hero-in > :nth-child(6) { animation-delay: 0.4s; }
+    .hero-scene { animation: pop 0.8s cubic-bezier(0.3, 1.3, 0.5, 1) 0.2s both; }
+}
+
+/* A small celebration when the last learning stage is reached. */
+@keyframes burst {
+    0% { transform: scale(0) rotate(0); opacity: 0; }
+    60% { opacity: 1; }
+    100% { transform: scale(1) rotate(25deg); opacity: 1; }
+}
+.burst { animation: burst 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.burst:nth-child(2) { animation-delay: 0.12s; }
+.burst:nth-child(3) { animation-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .js .reveal, .js .reveal-left, .js .reveal-right, .js .reveal-zoom,
+    .js .stagger > *, .js .pop-in {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+    .burst { animation: none; }
+}
+
+/* Kanyana's journey: the track fills as each stage scrolls into view. */
+.story-step .story-fill {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s ease-out;
+}
+.story-step.is-in .story-fill {
+    transform: scaleX(1);
+}
+.js .story-step .story-art {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.6s ease-out 0.15s, transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) 0.15s;
+}
+.js .story-step.is-in .story-art {
+    opacity: 1;
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .js .story-step .story-art { opacity: 1; transform: none; }
+}
+.story-step .story-dot {
+    transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), background-color 0.3s;
+}
+.story-step.is-in .story-dot {
+    transform: scale(1.15);
+}
+.js .story-step:not(.is-in) .story-dot {
+    background-color: var(--color-ink-muted);
+}
+
+/* Interactive pieces: tactile press feedback. */
+.press {
+    transition: transform 0.15s ease-out, box-shadow 0.2s;
+}
+.press:active {
+    transform: translateY(2px) scale(0.98);
+}
+.lift {
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, opacity 0.6s ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lift:hover {
+        transform: translateY(-6px) rotate(-1deg);
+        box-shadow: var(--shadow-lift);
+    }
+}
+
+/* Scan, Learn and Play: the scan line sweeps over the card. */
+@keyframes scan {
+    0%, 100% { transform: translateY(0); opacity: 0.9; }
+    50% { transform: translateY(54px); opacity: 0.9; }
+}
+.scan-line {
+    animation: scan 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .scan-line {
+        animation: none;
+    }
+}
+
+/*
+| Finger-sized plain links on phones. Text links inside lists and cards are as tall as their text (about 26px);
+| padding enlarges the tappable area without changing the layout. Links that already have a minimum height
+| (buttons, nav pills) are left alone, and desktop density is unchanged.
+*/
+@media (max-width: 640px) {
+    main a:not([class*='min-h']):not(.sr-only),
+    main summary:not([class*='min-h']) {
+        padding-block: 0.6rem;
+    }
 }

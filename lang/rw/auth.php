@@ -12,6 +12,15 @@ return [
     'failed' => 'Aya makuru ntabwo ahuye n\'ayo dufite, cyangwa konti ntabwo ikora.',
     'password' => 'Ijambobanga si ryo.',
     'throttle' => 'Wagerageje kwinjira inshuro nyinshi. Ongera ugerageze mu masegonda :seconds.',
+    'two_factor' => [
+        'title' => 'Andika kode y\'umutekano',
+        'intro' => 'Fungura porogaramu yawe ya authenticator wandike kode y\'imibare 6.',
+        'code' => 'Kode iri muri porogaramu',
+        'use_recovery' => 'Wabuze telefoni? Koresha kode yo kugarura',
+        'recovery_code' => 'Kode yo kugarura',
+        'submit' => 'Komeza',
+    ],
+    'confirm' => ['title' => 'Emeza ijambobanga ryawe', 'submit' => 'Emeza'],
     'back_to_login' => 'Subira ku rupapuro rwo kwinjira',
 
     'fields' => [
@@ -31,6 +40,15 @@ return [
         'intro' => 'Andika aderesi ya imeri yawe, tukohereze umurongo wo guhitamo ijambobanga rishya.',
         'submit' => 'Ohereza umurongo',
         'sent' => 'Niba iyo aderesi ifitanye isano na konti, umurongo urimo koherezwa.',
+    ],
+
+    'reset_mail' => [
+        'subject' => 'Subiramo ijambobanga ryawe rya AkabaGO',
+        'greeting' => 'Muraho,',
+        'intro' => 'Twakiriye ubusabe bwo gusubiramo ijambobanga rya konti yawe ya AkabaGO.',
+        'action' => 'Hitamo ijambobanga rishya',
+        'expires' => 'Iyi link imara iminota :count kandi ikoreshwa rimwe gusa.',
+        'ignore' => 'Niba utarabisabye, ushobora kwirengagiza iyi imeri. Ijambobanga ryawe ntirihinduka.',
     ],
 
     'reset' => [

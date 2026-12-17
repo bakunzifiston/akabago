@@ -82,9 +82,13 @@ final class HomePageTest extends TestCase
             ->assertSee('impimbano');
     }
 
-    public function test_the_page_states_that_the_product_is_in_development(): void
+    public function test_planned_features_are_labelled_as_planned_in_each_section(): void
     {
-        $this->get('/en')->assertSee('In development')->assertSee('not available yet');
+        // The site-wide banner was removed on request; the per-feature labels must stay.
+        $this->get('/en')
+            ->assertSee('Planned. Sample cards are not available yet.')
+            ->assertSee('Planned feature')
+            ->assertSee('not available yet');
     }
 
     public function test_the_page_contains_no_invented_statistics(): void

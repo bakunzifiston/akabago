@@ -6,7 +6,9 @@ namespace App\Modules\People;
 
 use App\Modules\People\Console\DevInvite;
 use App\Modules\People\Console\PurgeProvisionalEnrollments;
+use App\Modules\People\Livewire\AcceptCaregiverInvitationPage;
 use App\Modules\People\Livewire\AcceptInvitationPage;
+use App\Modules\People\Livewire\CaregiversPanel;
 use App\Modules\People\Livewire\ChildPage;
 use App\Modules\People\Livewire\ClassRosterPage;
 use App\Modules\People\Livewire\MyChildrenPage;
@@ -25,6 +27,8 @@ final class PeopleServiceProvider extends ServiceProvider
         Gate::policy(Learner::class, LearnerPolicy::class);
 
         Livewire::component('people.accept-invitation', AcceptInvitationPage::class);
+        Livewire::component('people.accept-caregiver-invitation', AcceptCaregiverInvitationPage::class);
+        Livewire::component('people.caregivers', CaregiversPanel::class);
         Livewire::component('people.my-children', MyChildrenPage::class);
         Livewire::component('people.child', ChildPage::class);
         Livewire::component('people.class-roster', ClassRosterPage::class);

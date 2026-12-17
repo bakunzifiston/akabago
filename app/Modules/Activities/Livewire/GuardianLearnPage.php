@@ -47,7 +47,7 @@ final class GuardianLearnPage extends Component
 
         return view('activities.guardian-learn', [
             'children' => Learner::query()->where('status', Learner::STATUS_ACTIVE)
-                ->whereIn('learners.id', Guardianship::query()->where('user_id', $user?->id)->where('status', Guardianship::STATUS_ACTIVE)->select('learner_id'))
+                ->whereIn('learners.id', Guardianship::query()->where('user_id', $user?->id)->effective()->select('learner_id'))
                 ->orderBy('display_name')->get(['public_id', 'display_name']),
             'languages' => Language::query()->where('is_content_language', true)->orderBy('code')->get(),
             'hasPin' => $user?->pin_hash !== null,

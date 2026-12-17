@@ -21,7 +21,9 @@ return [
         'support' => 'Kuva ku ntambwe ya mbere kugeza ku ijambo rya mbere. Buri ntambwe ni ingenzi.',
         'cta_primary' => 'Menya AkabaGO',
         'cta_secondary' => 'Dufatanye',
-        'art_label' => 'Amabuye yo kwigiraho agaragaza inyuguti n\'imibare, ashushanyije',
+        'art_label' => 'Ishusho ya Kanyana, umuntu w\'ikitegererezo, n\'umuhungu, incuti ye, biga hamwe iruhande rw\'amabuye y\'inyuguti, igitabo n\'inyenyeri',
+        'path_label' => 'Inzira y\'intambwe za mbere',
+        'path' => ['Inyuguti ya mbere', 'Ijwi rya mbere', 'Ijambo rya mbere'],
     ],
 
     'meaning' => [
@@ -36,6 +38,7 @@ return [
         'eyebrow' => 'Urugendo rwa Kanyana rwo kwiga',
         'title' => 'Intambwe za mbere za Kanyana zo gusoma',
         'label' => 'Inkuru y\'ikitegererezo',
+        'step' => 'Intambwe :number kuri :total',
         'disclaimer' => 'Kanyana ni umuntu w\'impimbano watekerejwe kugira ngo dusobanure uko AkabaGO yateguwe gufasha. Si umwana nyawe, kandi si ubuhamya.',
         'steps' => [
             ['title' => 'Ingorane', 'text' => 'Kanyana ni umwana ujijutse kandi ugira amatsiko. Akunda inkuru, amashusho n\'ibibazo. Ariko kumenya inyuguti, guhuza amajwi n\'amagambo no kwandika interuro zoroheje biramugora, rimwe na rimwe agacika intege.'],
@@ -104,6 +107,10 @@ return [
             ['name' => 'Kwiga mu buzima bwa buri munsi', 'text' => 'Gahunda za buri munsi, amarangamutima, isuku, umutekano n\'ibidukikije.'],
         ],
         'qr_title' => 'Sikana, Wige, Ukine',
+        'card_note' => 'Amashusho y\'amakarita ateganyijwe, si ingero nyazo.',
+        'feature_planned' => 'Biteganyijwe',
+        'flow_label' => 'Uko Sikana, Wige, Ukine biteganyijwe gukora',
+        'flow' => ['Ikarita yo kwigiraho', 'Sikana QR code', 'Fungura igikorwa cya digitale', 'Wige kandi ukine'],
         'qr_text' => 'Biteganyijwe ko QR code iri ku ikarita izajya ifungura igikorwa gihuye cyo kuri murandasi. QR code zizerekeza ku bikubiye mu masomo gusa, ntizigere zerekana amakuru bwite y\'umwana.',
     ],
 
@@ -130,6 +137,8 @@ return [
             'Abarimu bakoresha amakuru y\'iterambere mu gushyigikira abanyeshuri.',
             'Uburyo buhendutse bwo kubona serivisi, harimo imiryango n\'amashuri bishyigikiwe.',
         ],
+        'badge' => 'Icyo twifuza kugeraho',
+        'unmeasured' => 'Ntibirapimwa',
         'note' => 'Nta musaruro w\'igerageza uratangazwa. Nugaragara, tuzawusangiza hamwe n\'uburyo bwakoreshejwe, amatariki, umubare w\'abafashwe n\'aho bigarukira.',
     ],
 

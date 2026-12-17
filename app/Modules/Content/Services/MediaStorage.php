@@ -62,7 +62,15 @@ final class MediaStorage
             throw $this->reject('content.media.type');
         }
 
-        if (! $this->scanner->isClean($bytes, $kind, $mime)) {
+        try {
+            $clean = $this->scanner->isClean($bytes, $kind, $mime);
+        } catch (MediaScanUnavailable $e) {
+            // Fail closed: if the file could not be checked it is not stored. Operators see the reason in the log.
+            report($e);
+            throw $this->reject('content.media.scan_unavailable');
+        }
+
+        if (! $clean) {
             throw $this->reject('content.media.rejected');
         }
 

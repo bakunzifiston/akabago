@@ -8,6 +8,15 @@ return [
     'failed' => 'These details do not match our records, or the account is not active.',
     'password' => 'The password is incorrect.',
     'throttle' => 'Too many sign-in attempts. Please try again in :seconds seconds.',
+    'two_factor' => [
+        'title' => 'Enter your security code',
+        'intro' => 'Open your authenticator app and type the 6-digit code.',
+        'code' => 'Code from your app',
+        'use_recovery' => 'Lost your phone? Use a recovery code',
+        'recovery_code' => 'Recovery code',
+        'submit' => 'Continue',
+    ],
+    'confirm' => ['title' => 'Confirm your password', 'submit' => 'Confirm'],
     'back_to_login' => 'Back to sign in',
 
     'fields' => [
@@ -27,6 +36,15 @@ return [
         'intro' => 'Enter your email address and we will send you a link to choose a new password.',
         'submit' => 'Send reset link',
         'sent' => 'If that address belongs to an account, a reset link is on its way.',
+    ],
+
+    'reset_mail' => [
+        'subject' => 'Reset your AkabaGO password',
+        'greeting' => 'Hello,',
+        'intro' => 'We received a request to reset the password for your AkabaGO account.',
+        'action' => 'Choose a new password',
+        'expires' => 'This link works for :count minutes and can be used once.',
+        'ignore' => 'If you did not ask for this, you can ignore this email. Your password will not change.',
     ],
 
     'reset' => [

@@ -20,12 +20,20 @@
 
     <header class="border-b border-ink/10 bg-white">
         <x-container class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
-            <a href="{{ route('portal.dashboard') }}" aria-label="{{ __('site.brand') }}"><x-logo /></a>
+            <a href="{{ route('portal.dashboard') }}" aria-label="{{ __('site.brand') }}" class="inline-flex min-h-11 items-center"><x-logo /></a>
 
             <div class="flex flex-wrap items-center gap-2">
                 @if ($activeSchoolName)
                     <span class="rounded-full bg-brand-100 px-3 py-1 text-sm font-extrabold text-brand-900">{{ $activeSchoolName }}</span>
                 @endif
+
+                <a href="{{ route('notifications') }}" @if (request()->routeIs('notifications')) aria-current="page" @endif
+                   class="relative inline-flex min-h-10 items-center rounded-full px-4 text-sm font-extrabold text-ink ring-1 ring-ink/15 hover:bg-brand-50">
+                    {{ __('portal.nav.notifications') }}
+                    @if (($unreadNotifications ?? 0) > 0)
+                        <span class="ml-2 inline-grid min-w-6 place-items-center rounded-full bg-coral-500 px-1.5 text-xs font-black text-ink"><span aria-hidden="true">{{ $unreadNotifications > 99 ? '99+' : $unreadNotifications }}</span><span class="sr-only">{{ trans_choice('portal.notifications.unread_count', $unreadNotifications, ['count' => $unreadNotifications]) }}</span></span>
+                    @endif
+                </a>
 
                 <nav aria-label="{{ __('site.language.label') }}" class="flex gap-1">
                     @foreach ($languages->codes(LanguageRole::Interface) as $code)

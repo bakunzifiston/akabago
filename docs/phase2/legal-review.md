@@ -34,7 +34,9 @@ Not collected anywhere: photograph, address, phone number, national ID, health o
 
 - **Withdraw consent:** the child leaves every class immediately, the profile is archived, staff lose all access, the guardian keeps access.
 - **Delete permanently:** erases the profile, guardianships and class places. A typed confirmation is required. Consent records are **kept as proof** but lose their link to the child (`learner_id` becomes null). The audit trail keeps only a numeric id.
-- **Not built:** data export, correction requests, additional caregivers, restoring an archived profile.
+- **Built since:** data export and direct guardian correction of the child's name and birth month/year (right to rectification; audit stores field names only).
+- **Built since:** additional caregivers with limited access (`docs/phase2/caregivers.md`). **Decisions taken:** the notice mentions additional caregivers; the invited adult must see and acknowledge the notice before access starts; if the primary guardian's account is closed, caregivers' access is paused and never transferred automatically. **Still for counsel:** approve the notice wording (the new section is a draft), and confirm retention of acknowledgements.
+- **Not built:** restoring an archived profile.
 
 ## 5. Questions for counsel (answers needed)
 

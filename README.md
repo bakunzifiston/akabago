@@ -4,7 +4,7 @@
 
 AkabaGO is a connected early-learning platform that helps nursery and lower-primary children in Rwanda build foundational literacy and numeracy. It connects children (through adult-managed learner profiles), parents, teachers, schools and content administrators, with both digital and printable learning.
 
-**Status: Phase 3C implemented on the server side; its player JavaScript still needs a real-browser test.** Built and tested: the public home page, sign-in, school tenancy with isolation tests, academic years, classes, teacher assignments, and the guardian journey (invitation, consent, child profile, roster, withdrawal, deletion). **Registering real children is blocked in production until counsel approves a privacy notice** (`docs/phase2/legal-review.md`). The **curriculum machinery** (versioned frameworks, level management, strict CSV import, two-person source and wording review, publishing rules) is built, but **the system ships with no curriculum**. **Learning content** (versioned items, a hardened upload pipeline, a two-person review and publish workflow) is built. **Activities** (two types, a PIN-guarded learner mode, stored attempts) are built and server-tested; the in-browser player is not yet browser-tested. Printable kits, assessments, progress reports and offline support are **designed but not built** (see `docs/phase0/`). The website says so.
+**Status: working software, not yet live, never used with real children.** Built and tested: the public website (redesigned, bilingual, illustrated, with the official palette); sign-in with two-factor authentication for staff; school tenancy with isolation tests; academic years, classes, staff management and teacher assignment; the guardian journey (invitation, consent, child profile, correcting details, data export, withdrawal, deletion); role-specific home pages; platform user administration (suspend, reactivate, clear authenticator); queued, encrypted, translated email; the curriculum machinery (versioned frameworks, strict CSV import, two-person review; **the system ships with no curriculum**); learning content with a hardened upload pipeline and a ClamAV antivirus seam; and activities with a PIN-guarded learner mode and stored attempts. **Registering real children is blocked in production until counsel approves a privacy notice** (`docs/phase2/legal-review.md`). **Not built:** teacher progress reports (waiting on a legal decision), class join codes, additional caregivers, printable kits, offline support, bounce handling, and a chosen email provider and hosting region. Activity audio playback and real devices were not browser-tested. The website says what is planned.
 
 ## Stack
 
@@ -72,7 +72,7 @@ Optional: load clearly labelled DEMO schools, staff and classes (local and testi
 php artisan db:seed --class=DevelopmentSeeder
 ```
 
-To try the guardian journey: `php artisan akabago:dev-invite "DEMO Class One-A" --email=parent@example.test` prints an invitation link (local only; mail is only logged). Then sign in at `/login` with `admin-one@example.test`, `teacher-one@example.test` or `platform@example.test` (password `demo-password-123`). Create a real administrator with `php artisan akabago:create-admin you@yourdomain.rw --name="Your Name"`, which prints a one-time link instead of a password.
+To try the guardian journey: `php artisan akabago:dev-invite "DEMO Class One-A" --email=parent@example.test` prints an invitation link (local only; the email itself is queued, so run `php artisan queue:work` to have it written to the log, or set a real mailer and verify it with `php artisan akabago:mail-test`; see `docs/phase2/email-delivery.md`). Then sign in at `/login` with `admin-one@example.test`, `teacher-one@example.test` or `platform@example.test` (password `demo-password-123`). Create a real administrator with `php artisan akabago:create-admin you@yourdomain.rw --name="Your Name"`, which prints a one-time link instead of a password.
 
 Then open http://127.0.0.1:8765 . You are redirected to `/en` or `/rw`. Use `npm run dev` instead of `npm run build` for hot reload. A developer-only style guide is at `/en/design-system` (local and testing environments only).
 
@@ -100,7 +100,9 @@ npm run build
 
 > **zsh tip:** do not paste a command with a trailing `# comment` into an interactive zsh unless `setopt interactivecomments` is on. zsh passes the comment to the command as arguments (for example Pint then reports `The path "#" is not readable`).
 
-CI (`.github/workflows/ci.yml`) runs the same gates against a `mysql:8.4` service container.
+CI (`.github/workflows/ci.yml`) runs the same gates, plus `composer audit`, against a `mysql:8.4` service container, and audits dependencies again every Monday. It has **not yet run on GitHub** (no remote yet), but the same steps were rehearsed from a clean copy of the committed files (fresh `composer install`, `npm ci`, `.env.example`, empty `public/build`): all green.
+
+Browser checks (need a running app and Google Chrome; not part of CI): `scripts/e2e-*.mjs`. Examples: `node scripts/e2e-landing.mjs` (public site, 58 checks), `E2E_WIDTH=390 node scripts/e2e-mobile.mjs` (every signed-in screen on a phone), `scripts/e2e-staff.mjs`, `scripts/e2e-users.mjs`. They use the fictional demo data and must never be pointed at production.
 
 ## Where things are
 

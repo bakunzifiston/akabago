@@ -21,7 +21,7 @@
     @if ($description)
         <meta name="description" content="{{ $description }}">
     @endif
-    <meta name="theme-color" content="#0f7a4d">
+    <meta name="theme-color" content="#2563eb">
     <link rel="canonical" href="{{ route($routeName, ['locale' => app()->getLocale()]) }}">
     @foreach ($locales as $code)
         <link rel="alternate" hreflang="{{ $code }}" href="{{ route($routeName, ['locale' => $code]) }}">
@@ -40,8 +40,6 @@
        class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-ink focus:px-4 focus:py-3 focus:font-bold focus:text-white">
         {{ __('site.skip_to_content') }}
     </a>
-
-    <x-notice :label="__('site.status.label')" tone="sun">{{ __('site.status.text') }}</x-notice>
 
     <x-site-header />
 

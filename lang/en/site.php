@@ -24,6 +24,7 @@ return [
         'kit' => 'Learning kit',
         'why' => 'Why AkabaGO',
         'join' => 'Join us',
+        'cta' => 'Partner with us',
     ],
 
     'language' => [
@@ -36,6 +37,7 @@ return [
         'promise' => 'Empowering children to learn, parents to participate and teachers to support every learner.',
         'safety_title' => 'Child safety and privacy',
         'safety_text' => 'Our privacy and child-safety policies will be published before AkabaGO collects any information about children.',
+        'explore' => 'Explore',
         'rights' => '© :year AkabaGO. All rights reserved.',
     ],
 ];

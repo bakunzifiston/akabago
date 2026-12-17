@@ -2,8 +2,8 @@
 
 @php
     $variants = [
-        // Filled green with white text. Uses brand-700 (5.37:1), not brand-500 (3.56:1).
-        'primary' => 'bg-brand-700 text-white hover:bg-brand-800',
+        // Primary Blue (#2563EB, brand-600) with white text: 5.17:1.
+        'primary' => 'bg-brand-600 text-white hover:bg-brand-700',
         'secondary' => 'bg-white text-brand-800 ring-2 ring-inset ring-brand-700 hover:bg-brand-50',
         // Yellow is a fill; text is always dark ink (7.75:1).
         'accent' => 'bg-sun-500 text-ink hover:bg-sun-400',

@@ -22,6 +22,18 @@ final class LearnerPolicy
         return $this->guardianCan($user, $learner, 'can_consent');
     }
 
+    /** Correct the profile: a guardian allowed to manage it, while the profile is active. */
+    public function correctProfile(User $user, Learner $learner): bool
+    {
+        return $learner->status === Learner::STATUS_ACTIVE && $this->guardianCan($user, $learner, 'can_manage_profile');
+    }
+
+    /** Invite, cancel or remove other adults: only a guardian who holds that permission, while the profile is active. */
+    public function manageCaregivers(User $user, Learner $learner): bool
+    {
+        return $learner->status === Learner::STATUS_ACTIVE && $this->guardianCan($user, $learner, 'can_manage_caregivers');
+    }
+
     public function delete(User $user, Learner $learner): bool
     {
         return $this->guardianCan($user, $learner, 'can_consent') && $this->guardianCan($user, $learner, 'can_manage_profile');
@@ -31,6 +43,6 @@ final class LearnerPolicy
     {
         return $user->isActive() && Guardianship::query()
             ->where('learner_id', $learner->id)->where('user_id', $user->id)
-            ->where('status', Guardianship::STATUS_ACTIVE)->where($flag, true)->exists();
+            ->effective()->where($flag, true)->exists();
     }
 }

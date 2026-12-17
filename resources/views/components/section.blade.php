@@ -22,7 +22,7 @@
          {{ $attributes->class([$tones[$tone] ?? $tones['plain'], 'scroll-mt-24 py-16 sm:py-20']) }}>
     <x-container>
         @if ($eyebrow || $title || $intro)
-            <header @class(['mb-10 max-w-3xl', 'mx-auto text-center' => $center])>
+            <header @class(['reveal mb-10 max-w-3xl', 'mx-auto text-center' => $center])>
                 @if ($eyebrow)
                     <p @class([
                         'mb-3 text-sm font-extrabold uppercase tracking-widest',

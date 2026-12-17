@@ -7,6 +7,7 @@ use App\Modules\Schools\Livewire\AcademicYearsPage;
 use App\Modules\Schools\Livewire\ClassesPage;
 use App\Modules\Schools\Livewire\MyClassesPage;
 use App\Modules\Schools\Livewire\SchoolsIndex;
+use App\Modules\Schools\Livewire\StaffPage;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['web', 'auth', 'active-school'])->prefix('app')->group(function (): void {
@@ -18,5 +19,6 @@ Route::middleware(['web', 'auth', 'active-school'])->prefix('app')->group(functi
     // Inside the active school
     Route::get('/school/years', AcademicYearsPage::class)->name('schools.years');
     Route::get('/school/classes', ClassesPage::class)->name('schools.classes');
+    Route::get('/school/staff', StaffPage::class)->name('schools.staff');
     Route::get('/classes', MyClassesPage::class)->name('schools.my-classes');
 });

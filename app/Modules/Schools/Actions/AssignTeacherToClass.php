@@ -11,14 +11,16 @@ use App\Modules\Schools\Models\ClassTeacherAssignment;
 use App\Modules\Schools\Models\SchoolClass;
 use App\Modules\Schools\Models\SchoolMembership;
 use App\Support\Audit\AuditLogger;
+use App\Support\Notifications\Notifier;
 use App\Support\Tenancy\CurrentSchool;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 
 final class AssignTeacherToClass
 {
-    public function __construct(private readonly AuditLogger $audit, private readonly CurrentSchool $current) {}
+    public function __construct(private readonly AuditLogger $audit, private readonly CurrentSchool $current, private readonly Notifier $notifier) {}
 
     public function handle(User $actor, SchoolClass $class, int $membershipId, TeacherRole $role = TeacherRole::Main): ClassTeacherAssignment
     {
@@ -31,6 +33,22 @@ final class AssignTeacherToClass
             ->where('school_id', $schoolId)->where('type', MembershipType::Teacher->value)->find($membershipId)
             ?? throw ValidationException::withMessages(['teacher' => 'Choose a teacher who works at this school.']);
 
+        try {
+            $assignment = $this->create($actor, $class, $membership, $role, $schoolId);
+            $teacher = User::query()->find($membership->user_id);
+            if ($teacher !== null && $teacher->id !== $actor->id) {
+                $this->notifier->send([$teacher], 'class.teacher_assigned', ['class' => $class->public_id, 'name' => $class->name]);
+            }
+
+            return $assignment;
+        } catch (UniqueConstraintViolationException) {
+            // The same teacher, role and start day already exists: a double click or a repeat, not a server fault.
+            throw ValidationException::withMessages(['teacher' => 'This teacher already has that role in this class.']);
+        }
+    }
+
+    private function create(User $actor, SchoolClass $class, SchoolMembership $membership, TeacherRole $role, int $schoolId): ClassTeacherAssignment
+    {
         return DB::transaction(function () use ($actor, $class, $membership, $role, $schoolId): ClassTeacherAssignment {
             $assignment = ClassTeacherAssignment::query()->create([
                 'school_class_id' => $class->id,

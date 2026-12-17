@@ -6,6 +6,8 @@ namespace App\Modules\Identity;
 
 use App\Modules\Identity\Actions\ResetUserPassword;
 use App\Modules\Identity\Console\CreateSuperAdmin;
+use App\Modules\Identity\Console\MailTest;
+use App\Modules\Identity\Console\ResetTwoFactor;
 use App\Modules\Identity\Http\Controllers\LanguagePreferenceController;
 use App\Modules\Identity\Listeners\AuditAuthenticationEvents;
 use App\Modules\Identity\Models\User;
@@ -30,6 +32,8 @@ final class IdentityServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
 
         Fortify::loginView(fn () => view('auth.login'));
+        Fortify::twoFactorChallengeView(fn () => view('auth.two-factor-challenge'));
+        Fortify::confirmPasswordView(fn () => view('auth.confirm-password'));
         Fortify::requestPasswordResetLinkView(fn () => view('auth.forgot-password'));
         Fortify::resetPasswordView(fn (Request $request) => view('auth.reset-password', ['request' => $request]));
 
@@ -61,7 +65,7 @@ final class IdentityServiceProvider extends ServiceProvider
             ->name('language.switch');
 
         if ($this->app->runningInConsole()) {
-            $this->commands([CreateSuperAdmin::class]);
+            $this->commands([CreateSuperAdmin::class, MailTest::class, ResetTwoFactor::class]);
         }
     }
 }

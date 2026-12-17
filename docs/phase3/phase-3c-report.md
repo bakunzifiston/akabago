@@ -8,10 +8,12 @@
 - Guardian sees a plain practice summary (count, last played, recent titles) with no scores or rankings. Deleting a child cascades to attempts.
 
 ## Verification actually run
+Browser e2e: see below.
 `composer check`: Pint passed, Larastan level 6 0 errors, PHPUnit **392 tests / 5,271 assertions passed**; `npm run build` ok.
 
 ## Not verified / limitations
-- **The player JavaScript has not been exercised in a real browser.** Server behaviour is tested; taps, audio playback and retry logic are not. Needs an e2e run before any child use.
+- `scripts/e2e-activities.mjs` (headless Chrome, 13 checks) passed for the **picture_to_word** flow: entering learner mode, adult pages closed to the child, pictures load, a wrong tap keeps the question open, an attempt is stored (4/4, one response with tries > 1), no scores shown, wrong PIN refused, right PIN exits, no JS errors or 5xx.
+- **Not browser-tested:** the `listen_and_choose` audio button (headless Chrome cannot confirm sound), the retry-on-network-failure path, and small phone screens.
 - Not offline. Nothing is cached or queued beyond memory in the open page.
 - No antivirus scan on uploaded audio. No class assignments, teacher progress reports, or adaptive logic. Two activity types only.
 - Processing of attempt data needs legal review (see legal-review.md; added as L13 below). Kinyarwanda interface text is an unreviewed draft.

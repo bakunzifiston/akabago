@@ -10,6 +10,7 @@ use App\Modules\Schools\Livewire\AcademicYearsPage;
 use App\Modules\Schools\Livewire\ClassesPage;
 use App\Modules\Schools\Livewire\MyClassesPage;
 use App\Modules\Schools\Livewire\SchoolsIndex;
+use App\Modules\Schools\Livewire\StaffPage;
 use App\Modules\Schools\Models\AcademicYear;
 use App\Modules\Schools\Models\School;
 use App\Modules\Schools\Models\SchoolClass;
@@ -42,6 +43,7 @@ final class SchoolsServiceProvider extends ServiceProvider
         Livewire::component('schools.academic-years', AcademicYearsPage::class);
         Livewire::component('schools.classes', ClassesPage::class);
         Livewire::component('schools.my-classes', MyClassesPage::class);
+        Livewire::component('schools.staff', StaffPage::class);
 
         require __DIR__.'/routes.php';
 

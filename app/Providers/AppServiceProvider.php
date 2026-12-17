@@ -55,6 +55,9 @@ final class AppServiceProvider extends ServiceProvider
 
         if ($isProduction) {
             URL::forceHttps();
+            // Links in emails (password reset, invitations) must always point at OUR address, never at whatever Host
+            // header the request arrived with (host-header poisoning).
+            URL::forceRootUrl((string) config('app.url'));
         }
     }
 }

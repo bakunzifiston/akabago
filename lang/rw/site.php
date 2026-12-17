@@ -27,6 +27,7 @@ return [
         'kit' => 'Amakarita yo kwiga',
         'why' => 'Impamvu AkabaGO',
         'join' => 'Twifatanye',
+        'cta' => 'Dukorane natwe',
     ],
 
     'language' => [
@@ -39,6 +40,7 @@ return [
         'promise' => 'Gufasha abana kwiga, ababyeyi kugira uruhare, n\'abarimu gushyigikira buri mwana.',
         'safety_title' => 'Umutekano w\'abana n\'ubuzima bwite',
         'safety_text' => 'Amabwiriza y\'ubuzima bwite n\'umutekano w\'abana azatangazwa mbere y\'uko AkabaGO ikusanya amakuru yose ku bana.',
+        'explore' => 'Shakisha',
         'rights' => '© :year AkabaGO. Uburenganzira bwose burabitswe.',
     ],
 ];

@@ -93,7 +93,7 @@ final class Learner extends Model
         return $query->where(function (Builder $visible) use ($user, $staffEnrollments): void {
             $visible->whereIn(
                 'learners.id',
-                Guardianship::query()->where('user_id', $user->id)->where('status', Guardianship::STATUS_ACTIVE)->select('learner_id'),
+                Guardianship::query()->where('user_id', $user->id)->effective()->select('learner_id'),
             );
 
             if ($staffEnrollments !== null) {

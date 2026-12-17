@@ -27,7 +27,7 @@ The public site sets a session cookie and a CSRF (`XSRF-TOKEN`) cookie on first 
 
 | Gap | Close before |
 |-----|--------------|
-| **No Content-Security-Policy.** Needs nonces and testing with Livewire 4's CSP-compatible build | **Any real learner or guardian data is stored** (before Phase 2 ships to anyone) |
+| ~~No Content-Security-Policy~~ **Done (Phase 3C+)**: per-request nonce, Livewire CSP-safe build, no `unsafe-inline`/`unsafe-eval`, no external hosts; tested in `ContentSecurityPolicyTest` and by the browser e2e scripts. Not yet tested: a production build behind a CDN, and violation reporting (no `report-to` endpoint). | Re-check whenever a view adds inline script/style or an external host (a test fails if it does) |
 | **No authentication, authorisation or school isolation yet.** Designed in `docs/phase0/01` §5–6 and `03`. The cross-school leak test suite is built together with the first school-scoped model | Phase 2 (first model merge) |
 | **No rate limiting** (nothing to abuse yet: no forms or logins) | Phase 2 (login, invitation, join-code endpoints) |
 | **`TrustProxies` not configured** | First deployment behind a proxy or load balancer (otherwise HTTPS detection and client IPs are wrong) |

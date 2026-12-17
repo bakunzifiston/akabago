@@ -17,7 +17,9 @@ return [
         'support' => 'From the first step to the first word. Every milestone matters.',
         'cta_primary' => 'Explore AkabaGO',
         'cta_secondary' => 'Partner with Us',
-        'art_label' => 'Decorative learning blocks showing letters and numbers',
+        'art_label' => 'An illustration of Kanyana, a fictional character, and a boy, her friend, learning together beside alphabet blocks, a book and stars',
+        'path_label' => 'A first-steps path',
+        'path' => ['First letter', 'First sound', 'First word'],
     ],
 
     'meaning' => [
@@ -32,6 +34,7 @@ return [
         'eyebrow' => 'Kanyana\'s learning journey',
         'title' => 'Kanyana\'s first steps towards reading',
         'label' => 'An illustrative story',
+        'step' => 'Step :number of :total',
         'disclaimer' => 'Kanyana is a fictional character created to explain how AkabaGO is designed to help. This is not a real learner or a testimonial.',
         'steps' => [
             ['title' => 'The challenge', 'text' => 'Kanyana is bright and curious. She loves stories, pictures and questions. But recognizing letters, connecting sounds to words and writing simple sentences are hard for her, and she sometimes feels discouraged.'],
@@ -100,6 +103,10 @@ return [
             ['name' => 'Everyday learning', 'text' => 'Routines, emotions, hygiene, safety and the environment.'],
         ],
         'qr_title' => 'Scan, Learn and Play',
+        'card_note' => 'Illustrations of planned cards, not real samples.',
+        'feature_planned' => 'Planned feature',
+        'flow_label' => 'How Scan, Learn and Play is intended to work',
+        'flow' => ['Physical learning card', 'Scan the QR code', 'Open the digital activity', 'Learn and play'],
         'qr_text' => 'The plan is for a QR code on a card to open the matching digital activity. QR codes will point to learning content only, never to a child\'s personal information.',
     ],
 
@@ -126,6 +133,8 @@ return [
             'Teachers using progress information to support learners.',
             'Affordable access, including for sponsored families and schools.',
         ],
+        'badge' => 'Intended outcome',
+        'unmeasured' => 'Not measured yet',
         'note' => 'No pilot results have been published. When they exist, we will share them with the method, dates, sample sizes and limitations.',
     ],
 

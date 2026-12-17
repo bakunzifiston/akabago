@@ -38,6 +38,6 @@ final class ChildPractice extends Component
     private function learner(): Learner
     {
         return Learner::query()->where('public_id', $this->learnerId)
-            ->whereIn('learners.id', Guardianship::query()->where('user_id', auth()->id())->where('status', Guardianship::STATUS_ACTIVE)->select('learner_id'))->firstOrFail();
+            ->whereIn('learners.id', Guardianship::query()->where('user_id', auth()->id())->effective()->where('can_view_progress', true)->select('learner_id'))->firstOrFail();
     }
 }

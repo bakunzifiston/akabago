@@ -58,7 +58,7 @@ final class LearnerModeActions
         }
 
         $learner = Learner::query()
-            ->whereIn('learners.id', Guardianship::query()->where('user_id', $user->id)->where('status', Guardianship::STATUS_ACTIVE)->select('learner_id'))
+            ->whereIn('learners.id', Guardianship::query()->where('user_id', $user->id)->effective()->select('learner_id'))
             ->where('public_id', $learnerPublicId)->where('status', Learner::STATUS_ACTIVE)->first();
 
         if ($learner === null) {

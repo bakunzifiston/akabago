@@ -13,7 +13,11 @@ use App\Modules\People\Models\LearnerEnrollment;
 use App\Modules\People\Models\ProvisionalEnrollment;
 use App\Modules\People\Services\ConsentService;
 use App\Modules\People\Services\InvitationResolver;
+use App\Modules\Schools\Enums\MembershipType;
+use App\Modules\Schools\Models\SchoolClass;
+use App\Modules\Schools\Models\SchoolMembership;
 use App\Support\Audit\AuditLogger;
+use App\Support\Notifications\Notifier;
 use App\Support\Tenancy\CurrentSchool;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -37,6 +41,7 @@ final class ActivateLearner
         private readonly ConsentService $consent,
         private readonly InvitationResolver $invitations,
         private readonly Request $request,
+        private readonly Notifier $notifier,
     ) {}
 
     /**
@@ -62,7 +67,7 @@ final class ActivateLearner
         ])->validate();
 
         return $this->current->runAs($invitation->school_id, function () use ($guardian, $invitation, $data, $notice, $purposes): Learner {
-            return DB::transaction(function () use ($guardian, $invitation, $data, $notice, $purposes): Learner {
+            $activated = DB::transaction(function () use ($guardian, $invitation, $data, $notice, $purposes): Learner {
                 // Re-read under a lock so two simultaneous clicks cannot create two children.
                 $locked = ProvisionalEnrollment::query()->whereKey($invitation->id)->lockForUpdate()->firstOrFail();
                 if (! $locked->isOpen()) {
@@ -123,7 +128,21 @@ final class ActivateLearner
 
                 return $learner;
             });
+
+            $this->notifyAdmins($invitation);
+
+            return $activated;
         });
+    }
+
+    /** Tells the school's administrators that a class has a new learner: the class name only, never the child's. */
+    private function notifyAdmins(ProvisionalEnrollment $invitation): void
+    {
+        $class = SchoolClass::query()->find($invitation->school_class_id);
+        $admins = User::query()->whereIn('id', SchoolMembership::query()->inForce()
+            ->where('school_id', $invitation->school_id)->where('type', MembershipType::SchoolAdmin->value)->select('user_id'))->get();
+
+        $this->notifier->send($admins, 'school.guardian_enrolled', ['class' => (string) $class?->public_id, 'name' => (string) $class?->name]);
     }
 
     /** Once the invitation has done its job the guardian's contact is erased from it. */

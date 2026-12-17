@@ -143,6 +143,24 @@ final class SchoolActionsTest extends TestCase
         });
     }
 
+    public function test_assigning_the_same_teacher_twice_the_same_day_is_a_validation_error_not_a_server_error(): void
+    {
+        $a = $this->makeSchool('A');
+
+        $this->as($a['school'], function () use ($a): void {
+            app(AssignTeacherToClass::class)->handle($a['admin'], $a['unassignedClass'], $a['teacherMembership']->id);
+
+            try {
+                app(AssignTeacherToClass::class)->handle($a['admin'], $a['unassignedClass'], $a['teacherMembership']->id);
+                $this->fail('A repeat must be refused.');
+            } catch (ValidationException $e) {
+                $this->assertArrayHasKey('teacher', $e->errors());
+            }
+
+            $this->assertSame(1, ClassTeacherAssignment::query()->where('school_class_id', $a['unassignedClass']->id)->count());
+        });
+    }
+
     public function test_a_teacher_can_be_assigned_and_it_is_audited(): void
     {
         $a = $this->makeSchool('A');

@@ -13,6 +13,7 @@ return [
         'size' => 'The file is empty or too large. Images may be up to 2 MB and audio up to 5 MB.',
         'type' => 'This kind of file is not accepted. Use a PNG, JPEG or WebP image, or MP3, OGG, WAV or M4A audio.',
         'rejected' => 'The file did not pass the safety checks and was not stored.',
+        'scan_unavailable' => 'The file could not be safety-checked right now, so it was not stored. Please try again later.',
         'corrupt' => 'The file could not be read as a valid image.',
         'dimensions' => 'The image is too large. The most allowed is 4096 by 4096 pixels.',
         'already_attached' => 'This file is already attached to this version.',

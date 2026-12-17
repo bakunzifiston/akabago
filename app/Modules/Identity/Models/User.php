@@ -5,8 +5,12 @@ declare(strict_types=1);
 namespace App\Modules\Identity\Models;
 
 use App\Modules\Identity\Enums\PlatformRole;
+use App\Modules\Identity\Notifications\ResetPasswordNotification;
 use App\Support\Database\HasPublicId;
+use App\Support\Locale\LanguageRegistry;
+use App\Support\Locale\LanguageRole;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -24,7 +28,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  *   - guardianship    (guardianships, Phase 2B)
  */
 #[Hidden(['password', 'remember_token', 'pin_hash', 'two_factor_secret', 'two_factor_recovery_codes'])]
-final class User extends Authenticatable
+final class User extends Authenticatable implements HasLocalePreference
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasPublicId, Notifiable, SoftDeletes, TwoFactorAuthenticatable;
@@ -100,5 +104,19 @@ final class User extends Authenticatable
         }
 
         return $this->platformRoleCache;
+    }
+
+    /** INTERFACE language for emails (queued mail has no request to read it from). Unsupported values are ignored. */
+    public function preferredLocale(): ?string
+    {
+        $locale = (string) $this->locale;
+
+        return $locale !== '' && app(LanguageRegistry::class)->supports(LanguageRole::Interface, $locale) ? $locale : null;
+    }
+
+    /** @param  string  $token */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordNotification($token));
     }
 }

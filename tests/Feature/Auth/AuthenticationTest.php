@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Tests\Feature\Auth;
 
 use App\Modules\Identity\Models\User;
+use App\Modules\Identity\Notifications\ResetPasswordNotification;
 use App\Support\Audit\AuditLog;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
@@ -124,7 +124,7 @@ final class AuthenticationTest extends TestCase
         $unknown = $this->from('/forgot-password')->post('/forgot-password', ['email' => 'nobody@example.test']);
 
         $this->assertSame($known->getStatusCode(), $unknown->getStatusCode());
-        Notification::assertSentTo($user, ResetPassword::class);
+        Notification::assertSentTo($user, ResetPasswordNotification::class);
     }
 
     public function test_a_password_can_be_reset_with_a_valid_token_and_must_be_strong(): void

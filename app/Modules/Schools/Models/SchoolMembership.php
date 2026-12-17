@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
+ * @property MembershipType $type
+ *
  * A user's staff role at a school. Deliberately NOT school-scoped: it is the link that DECIDES which
  * school a user may act for. Access to it is controlled by policies and {@see MembershipResolver}.
  */

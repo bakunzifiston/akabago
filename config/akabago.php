@@ -82,4 +82,19 @@ return [
     // Timestamps are stored in UTC. This is only used when showing times to people.
     'display_timezone' => env('AKABAGO_DISPLAY_TIMEZONE', 'Africa/Kigali'),
 
+    // Staff (platform roles, school administrators, teachers) must use an authenticator app before they can use the portal.
+    // Only switch this off on a local machine (TWO_FACTOR_ENFORCE=false).
+    // Uploaded media. Files are always structurally checked; ClamAV adds a real antivirus scan.
+    //   MEDIA_SCANNER=clamav  CLAMAV_ADDRESS=unix:///var/run/clamav/clamd.ctl  (or tcp://127.0.0.1:3310)
+    // In production antivirus is REQUIRED by default: with no scanner configured, uploads are refused, never accepted unscanned.
+    'media' => [
+        'scanner' => env('MEDIA_SCANNER', 'structural'),
+        'clamav_address' => env('CLAMAV_ADDRESS', 'unix:///var/run/clamav/clamd.ctl'),
+        'clamav_timeout' => (int) env('CLAMAV_TIMEOUT', 10),
+        'require_antivirus' => (bool) env('MEDIA_REQUIRE_ANTIVIRUS', env('APP_ENV') === 'production'),
+    ],
+
+    'two_factor' => [
+        'enforce' => (bool) env('TWO_FACTOR_ENFORCE', true),
+    ],
 ];

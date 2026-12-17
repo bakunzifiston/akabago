@@ -77,7 +77,7 @@ Extends `docs/phase1/security.md`. Phase 2A now stores real account data (names,
 
 | Gap | Close before |
 |-----|--------------|
-| **Two-factor authentication is not enforced** for platform administrators (and not offered to anyone). Fortify's 2FA columns exist, no screens. The create-admin command warns about it | **Any production use by real administrators** |
+| ~~Two-factor authentication not enforced~~ **Done**: authenticator-app setup at `/app/security`, sign-in challenge, recovery codes (shown once), and a middleware that confines staff (platform roles, school administrators, teachers) to that page until they enrol. `TWO_FACTOR_ENFORCE` (default true) may be false only locally. Still open: no email/SMS fallback, recovery is by recovery codes, or on the server by `php artisan akabago:reset-two-factor <email> --reason=lost-device` (clears the authenticator, signs the person out everywhere, audited with a reason code; there is deliberately no web screen, and the operator must verify the requester by a trusted channel first), guardians are encouraged but not forced, and a staff member's Livewire update requests are allowed through the gate (they can only reach the setup page's component). | Decide who may run the reset command in production |
 | **No Content-Security-Policy** (carried over from Phase 1) | Before any real learner data |
 | **Audit table is append-only in the application only.** In production the database user must also lack `UPDATE`/`DELETE` on `audit_logs` (needs a separate privileged migration user) | Production deployment |
 | **No email delivery configured** (mail driver is `log`). Password-reset links work only through the log or the console command output | Before staff use real accounts |
@@ -87,7 +87,7 @@ Extends `docs/phase1/security.md`. Phase 2A now stores real account data (names,
 | **No account lockout or alerting** beyond throttling and the audit trail | Before pilot |
 | **Audit coverage is partial**: reads of learner data will need logging when learners exist (2B). School/year/class edits and deletions are not yet possible, so not yet audited | 2B / when editing is added |
 | **Independent security review and penetration test** | Before pilot go-live |
-| **No antivirus on uploads.** Audio is stored as received after header checks. Add a ClamAV-backed `MediaScanner` | Before staff other than a few trusted administrators can upload |
+| ~~No antivirus on uploads~~ **Implemented, needs ClamAV deployed:** `ClamAvMediaScanner` (clamd INSTREAM over a unix/TCP socket, structure checked first, **fails closed** if the scanner is down). In production, with no scanner configured, uploads are **refused** (`MEDIA_REQUIRE_ANTIVIRUS` defaults to true there). Verify with `php artisan akabago:media-scan-check` (clean sample passes, EICAR is flagged). Verified against a stand-in daemon and unit tests, **not yet against a real clamd**. Malware hits are audited by hash and signature name only | Run clamd + `freshclam` (signature updates) in production, then `akabago:media-scan-check` |
 | **No audio length limit or re-encoding** | Before audio is used by children's activities |
 | **Livewire leaves a ~100-byte metadata file** (original name, size, type; no file content) in `storage/app/private/livewire-tmp` for each browser upload until its own 24-hour cleanup. The uploaded bytes themselves are deleted as soon as they are read | Accept (private disk, no content), or add a scheduled purge |
 | **The browser cache of PUBLISHED media persists for an hour after sign-out** on a shared device (it is non-personal learning material) | Accept, or shorten the lifetime |
@@ -97,7 +97,18 @@ Extends `docs/phase1/security.md`. Phase 2A now stores real account data (names,
 | **A single administrator who is both content admin and super admin** can still create and, with a second account, review. The two-person rule needs two distinct people | Operational procedure |
 | **Legal review** of consent model, notice wording, retention and data location (`legal-review.md`) | **Before any real child is registered** |
 | **Link-holder = guardian.** Whoever has the invitation link can accept it (no identity check). Single use, expiring, hashed and rate limited, but a forwarded email would work | Counsel decision L2 |
-| **No data export or correction flow** for guardians | Before pilot |
+| **Platform user administration:** suspend/reactivate/clear authenticator from the web, with re-entered password, fixed reasons, audit by code only. See `docs/phase2/user-administration.md` | Done |
+| **Audit log viewer** for platform staff (read-only, filterable, itself audited). See `docs/phase2/user-administration.md` | Done |
+| **Security review 2** found and fixed 10 issues including a roster tamper hole and host-header link poisoning; see `docs/phase2/security-review-2.md`. Open: CSP reporting, independent pen test | Review by a third party before launch |
+| **Additional caregivers:** limited, revocable, notice acknowledged before access, paused (never transferred) if the primary guardian's account is closed, address erased on close, forwarded links useless; notice wording needs counsel. See `docs/phase2/caregivers.md` | Counsel review |
+| **In-app notifications** carry codes and class/item names only, never child data; see `docs/phase2/notifications.md` | Done |
+| **Email delivery:** implemented (queued, encrypted, translated); provider not chosen. See `docs/phase2/email-delivery.md` | Provider and DNS before pilot |
+| ~~No data export or correction flow for guardians~~ **Done:** export (`ChildDataExport`) and direct correction (`CorrectLearnerProfile`, audited by field name only, never values). Not built: a request queue for school-held records, which is unnecessary while the guardian manages the profile | Done |
 | **Sessions of guardians are not separately limited or re-authenticated** before deleting a child (a typed name is required, not the password) | Before pilot |
 | **Email delivery** is still the log driver, so invitations are not actually delivered | Before any pilot |
 | **No account recovery path for a guardian who loses access to the invited mailbox** | Before pilot |
+
+## Phase 3C additions (learner mode and activities)
+- Learner mode is entered only with the adult's PIN (hashed, throttled); leaving needs the PIN. A middleware confines the session to `learn.*`, media and Livewire routes and re-checks the child and guardianship on every request.
+- The attempt endpoint takes identity and language from the session, recomputes correctness, accepts only items of the live version, and is idempotent by `client_uuid`.
+- Known gaps: PIN is not a strong control against a determined adult-level attacker on a shared device; no antivirus on audio uploads; no CSP yet.

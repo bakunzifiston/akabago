@@ -35,7 +35,9 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Private files are only ever served by our own authorised controllers. Laravel's built-in "serve" route
+            // (and its signed PUT upload route) is not needed and is switched off.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

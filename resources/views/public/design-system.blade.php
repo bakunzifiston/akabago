@@ -3,14 +3,17 @@
                intro="Living style guide. Not routed outside local and testing environments. Contrast ratios are measured WCAG 2.x values.">
 
         <h3 class="mb-4 text-xl">Colour roles</h3>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @php
                 $swatches = [
-                    ['Growth green', 'brand-500', '#159B62', 'bg-brand-500 text-white', 'Fills, icons, large display text. White text 3.56:1 (large text only).'],
-                    ['Green (action)', 'brand-700', '#0F7A4D', 'bg-brand-700 text-white', 'Buttons and links. White text 5.37:1.'],
-                    ['Discovery yellow', 'sun-500', '#F5BD45', 'bg-sun-500 text-ink', 'Fill with dark text only. Ink 7.75:1.'],
-                    ['Playful coral', 'coral-500', '#F28C68', 'bg-coral-500 text-ink', 'Fill with dark text only. Ink 5.52:1.'],
-                    ['Learning blue', 'learn-700', '#3F63AD', 'bg-learn-700 text-white', 'Brand blue #5C80C9 is 3.90:1 with white; use this step for text. 5.83:1.'],
+                    ['Primary Blue', 'brand-600', '#2563EB', 'bg-brand-600 text-white', 'Buttons, links, active states. White text 5.17:1.'],
+                    ['Success Green', 'grow-500', '#16A34A', 'bg-grow-500 text-ink', 'Progress and growth. Fill with dark text (5.42:1); text shade grow-700.'],
+                    ['Discovery Yellow', 'sun-500', '#F59E0B', 'bg-sun-500 text-ink', 'Fill with dark text only. Ink 8.31:1.'],
+                    ['Energy Orange', 'coral-500', '#F97316', 'bg-coral-500 text-ink', 'Fill with dark text only. Ink 6.37:1.'],
+                    ['Sky Blue', 'learn-500', '#38BDF8', 'bg-learn-500 text-ink', 'Fill with dark text (8.33:1); text shade learn-700 #0369A1.'],
+                    ['Creative Purple', 'magic-600', '#8B5CF6 / #7C3AED', 'bg-magic-600 text-white', 'Official #8B5CF6 is 4.23:1 with white; use 600 for text and buttons (5.70:1).'],
+                    ['Soft Pink', 'bloom-300', '#F9A8D4', 'bg-bloom-300 text-ink', 'Fill with dark text only. Ink 9.84:1.'],
+                    ['Deep Navy', 'ink', '#0F172A', 'bg-ink text-white', 'Text and dark surfaces. 17.85:1 on white.'],
                 ];
             @endphp
             @foreach ($swatches as [$name, $token, $hex, $classes, $note])
@@ -23,7 +26,7 @@
                 </div>
             @endforeach
         </div>
-        <p class="mt-4 text-ink-muted">Text: <strong>ink #17352B</strong> (13.3:1 on white), <strong>ink-muted #4A6359</strong> (6.5:1 on white). Surface: <strong>cream #FFF9EC</strong>.</p>
+        <p class="mt-4 text-ink-muted">Text: <strong>ink #0F172A</strong> (17.85:1 on white), <strong>ink-muted #475569</strong> (7.6:1 on white, 7.1:1 on cream), <strong>secondary #64748B</strong> (official; 4.76:1 on white, 4.46:1 on cream so not for small text there). Surfaces: <strong>cream #FFF7E6</strong>, <strong>surface #F8FAFC</strong>, borders <strong>#E2E8F0</strong>.</p>
 
         <h3 class="mb-4 mt-12 text-xl">Buttons</h3>
         <div class="flex flex-wrap gap-3">

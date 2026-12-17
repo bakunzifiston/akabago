@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal\Http\Controllers;
 
+use App\Modules\Portal\Services\DashboardPanels;
+use App\Modules\Portal\Services\TwoFactorRequirement;
 use App\Modules\Schools\Models\School;
 use App\Modules\Schools\Services\MembershipResolver;
 use App\Support\Tenancy\CurrentSchool;
@@ -12,7 +14,7 @@ use Illuminate\Http\Request;
 
 final class DashboardController
 {
-    public function __invoke(Request $request, MembershipResolver $memberships, CurrentSchool $current): View
+    public function __invoke(Request $request, MembershipResolver $memberships, CurrentSchool $current, DashboardPanels $panels, TwoFactorRequirement $twoFactor): View
     {
         $user = $request->user();
         abort_if($user === null, 401);
@@ -28,6 +30,8 @@ final class DashboardController
             'user' => $user,
             'activeSchool' => $active,
             'switchable' => $switchable,
+            'panels' => $panels->for($user),
+            'twoFactorOff' => ! $twoFactor->enrolled($user),
         ]);
     }
 }

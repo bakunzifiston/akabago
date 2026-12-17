@@ -7,11 +7,16 @@ namespace App\Modules\People\Models;
 use App\Modules\Identity\Models\User;
 use App\Modules\People\Enums\Relationship;
 use Database\Factories\GuardianshipFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** An adult's authority over a child, with fine-grained permission flags. */
+/**
+ * An adult's authority over a child, with fine-grained permission flags.
+ *
+ * @property Relationship $relationship
+ */
 final class Guardianship extends Model
 {
     /** @use HasFactory<GuardianshipFactory> */
@@ -40,6 +45,46 @@ final class Guardianship extends Model
     protected static function newFactory(): GuardianshipFactory
     {
         return GuardianshipFactory::new();
+    }
+
+    /**
+     * Guardianships that currently GRANT access. Active is not enough for an additional caregiver: while the
+     * child's primary guardian is not an active account (suspended or deleted) every caregiver's access is
+     * PAUSED. Authority is never transferred automatically; reactivating the primary guardian restores it,
+     * and anything else needs a documented review by AkabaGO staff.
+     *
+     * @param  Builder<Guardianship>  $query
+     * @return Builder<Guardianship>
+     */
+    public function scopeEffective(Builder $query): Builder
+    {
+        return $query->where('guardianships.status', self::STATUS_ACTIVE)->where(function (Builder $q): void {
+            $q->where('guardianships.is_primary', true)->orWhereExists(function ($exists): void {
+                $exists->selectRaw('1')->from('guardianships as primary_g')
+                    ->join('users as primary_u', 'primary_u.id', '=', 'primary_g.user_id')
+                    ->whereColumn('primary_g.learner_id', 'guardianships.learner_id')
+                    ->where('primary_g.is_primary', true)->where('primary_g.status', self::STATUS_ACTIVE)
+                    ->where('primary_u.status', 'active')->whereNull('primary_u.deleted_at');
+            });
+        });
+    }
+
+    /**
+     * Active additional caregivers whose access is currently PAUSED because the primary guardian is not an active account.
+     *
+     * @param  Builder<Guardianship>  $query
+     * @return Builder<Guardianship>
+     */
+    public function scopePaused(Builder $query): Builder
+    {
+        return $query->where('guardianships.status', self::STATUS_ACTIVE)->where('guardianships.is_primary', false)
+            ->whereNotExists(function ($exists): void {
+                $exists->selectRaw('1')->from('guardianships as primary_g')
+                    ->join('users as primary_u', 'primary_u.id', '=', 'primary_g.user_id')
+                    ->whereColumn('primary_g.learner_id', 'guardianships.learner_id')
+                    ->where('primary_g.is_primary', true)->where('primary_g.status', self::STATUS_ACTIVE)
+                    ->where('primary_u.status', 'active')->whereNull('primary_u.deleted_at');
+            });
     }
 
     /** @return BelongsTo<Learner, $this> */

@@ -1,12 +1,15 @@
 name: CI
 
-# NOTE: this workflow has been written but has NOT yet been executed on GitHub
-# (the repository has no remote yet). The same commands pass locally; see README.md.
+# NOTE: this workflow has NOT yet been executed on GitHub (the repository has no remote yet). Its steps were
+# rehearsed from a clean copy of the committed files against a local MySQL 8.4 and all passed; see README.md.
+# Browser checks (scripts/e2e-*.mjs) need Chrome and a running app and are deliberately not part of CI.
 
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '17 5 * * 1' # Mondays: new security advisories appear without any code change
 
 jobs:
   check:

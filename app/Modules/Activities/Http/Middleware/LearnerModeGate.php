@@ -34,7 +34,7 @@ final class LearnerModeGate
         }
 
         $stillValid = $user !== null && Learner::query()->whereKey($state['learner_id'])->where('status', Learner::STATUS_ACTIVE)
-            ->whereIn('learners.id', Guardianship::query()->where('user_id', $user->id)->where('status', Guardianship::STATUS_ACTIVE)->select('learner_id'))->exists();
+            ->whereIn('learners.id', Guardianship::query()->where('user_id', $user->id)->effective()->select('learner_id'))->exists();
 
         if (! $stillValid) {
             $this->mode->clear();

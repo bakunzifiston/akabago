@@ -3,6 +3,10 @@
     <h1 class="text-3xl">{{ __('people.children.title') }}</h1>
     <p class="mt-2 max-w-2xl text-ink-muted">{{ __('people.children.intro') }}</p>
 
+    @if (($pausedCount ?? 0) > 0)
+        <p role="status" class="mt-6 max-w-2xl rounded-card bg-sun-100 p-4 font-bold">{{ trans_choice('people.caregivers.paused', $pausedCount, ['count' => $pausedCount]) }}</p>
+    @endif
+
     <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @forelse ($children as $child)
             <li class="rounded-card bg-white p-5 shadow-soft ring-1 ring-ink/5">

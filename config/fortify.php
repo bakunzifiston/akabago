@@ -168,6 +168,8 @@ return [
         // through the guardian flow (Phase 2B). Two-factor, profile and password-update screens are
         // added when their UI is built (2B). Passkeys are not planned for now.
         Features::resetPasswords(),
+        // Authenticator-app codes, switched on only after the user proves they can produce one (confirm = true).
+        Features::twoFactorAuthentication(['confirm' => true, 'confirmPassword' => true]),
     ],
 
 ];

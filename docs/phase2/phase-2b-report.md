@@ -15,7 +15,7 @@ Builds on `phase-2a-report.md`. **Everything here is implemented and tested, but
 | Audit | Child activation, consent withdrawal, deletion, roster views (count only), invitations. Names never enter the audit log |
 | Dev tooling | `akabago:dev-invite` (local only), `scripts/e2e-people.mjs` (browser check) |
 
-**Deferred to 2C:** class join codes and join requests, language-of-instruction settings and the `languages` registry (Q11), additional caregivers, data export, correction requests, staff management screens.
+**Deferred to 2C:** class join codes and join requests, language-of-instruction settings and the `languages` registry (Q11), staff management screens (**school staff screen delivered later:** see `docs/phase2/staff-management.md`). **Data export was delivered later:** a guardian can download everything held about their child as JSON from the child page (password confirmation first; other adults not named; each download audited). Test: `ChildDataExportTest`; browser check: `scripts/e2e-export.mjs`. **Correction was delivered later too:** the guardian edits the child's name and birth month/year directly on the child page (active profiles only, `can_manage_profile` required; the audit entry lists the changed fields, never the values). Tests: `CorrectProfileTest` (6); browser check: `scripts/e2e-correct.mjs`.
 
 ## The production safeguard
 

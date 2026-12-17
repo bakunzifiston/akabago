@@ -4,21 +4,25 @@ Warm, playful, modern, trustworthy: friendly enough for families, professional e
 
 ## Colour
 
-The brand colours are used as specified, but **their raw values do not all pass WCAG AA for text**, so each has a scale and a role. Contrast was calculated (WCAG 2.x relative luminance), not estimated.
+**Official palette (approved by the brand owner; source of truth).** It replaces the earlier green-led working palette (`#159B62`, `#F5BD45`, `#F28C68`, `#5C80C9`, `#17352B`, `#FFF9EC`), which was superseded when the official values were supplied. Several official values do not pass WCAG AA as text on every background, so each colour has a scale and a role. Contrast was calculated (WCAG 2.x relative luminance), not estimated.
 
 | Role | Token | Hex | Contrast | Use |
 |------|-------|-----|----------|-----|
-| Growth green (brand) | `brand-500` | `#159B62` | white on it **3.56:1** | Fills, icons, large display text. **Not** body text or small buttons |
-| Green (action) | `brand-700` | `#0F7A4D` | white on it 5.37:1 | Buttons, links, active states |
-| Dark green | `brand-800/900` | `#0C6B43` / `#0A4E32` | 6.56:1 / higher | Hover, dark sections |
-| Discovery yellow | `sun-500` | `#F5BD45` | dark ink on it **7.75:1**; white 1.71:1 | **Fill only**, always with dark text |
-| Playful coral | `coral-500` | `#F28C68` | ink on it 5.52:1; white 2.41:1 | **Fill only**, always with dark text. `coral-700` `#B4532F` (4.98:1) is the text-safe shade |
-| Learning blue | `learn-500` / `learn-700` | `#5C80C9` / `#3F63AD` | white on 500 **3.90:1**; on 700 5.83:1 | Use `learn-700` for text and buttons |
-| Dark text | `ink` | `#17352B` | 13.3:1 on white, 12.7:1 on cream | Body text |
-| Muted text | `ink-muted` | `#4A6359` | 6.5:1 on white, 6.2:1 on cream | Secondary text |
-| Cream | `cream` | `#FFF9EC` | n/a | Warm page surface |
+| Primary Blue | `brand-500` / `brand-600` | `#2563EB` / `#1D4ED8` | white on `#2563EB` 5.17:1; on `#1D4ED8` 6.70:1 | Buttons (`brand-600` = the official blue), links, active states; `brand-700` hover |
+| Success Green | `grow-500` | `#16A34A` | ink on it 5.42:1; **white only 3.30:1** | Progress and growth. Fill with dark text; `grow-700` `#166534` (7.13:1 white) is the text shade |
+| Discovery Yellow | `sun-500` | `#F59E0B` | ink on it 8.31:1 | **Fill only**, dark text. `sun-700` `#92400E` is the text shade |
+| Energy Orange | `coral-500` | `#F97316` | ink on it 6.37:1 | **Fill only**, dark text. `coral-700` `#9A3412` is the text shade |
+| Deep Navy | `ink` | `#0F172A` | 17.85:1 on white | Text and dark surfaces |
+| Sky Blue | `learn-500` | `#38BDF8` | ink on it 8.33:1 | Fill; `learn-700` `#0369A1` (5.93:1 white) for text and buttons |
+| Creative Purple | `magic-500` / `magic-600` | `#8B5CF6` / `#7C3AED` | white on 500 **4.23:1**; on 600 5.70:1 | Imagination and stories. Text and buttons from `magic-600` |
+| Soft Pink | `bloom-300` | `#F9A8D4` | ink on it 9.84:1 | Fill only; `bloom-700` `#BE185D` is the text shade |
+| Warm Cream | `cream` | `#FFF7E6` | n/a | Warm section surface |
+| Main Background | `surface` | `#F8FAFC` | n/a | Neutral page surface |
+| Secondary Text | `secondary` | `#64748B` | 4.76:1 on white, 4.55:1 on surface, **4.46:1 on cream** | Official secondary text for white/surface backgrounds and large text |
+| Body copy (derived) | `ink-muted` | `#475569` | 7.6:1 on white, 7.1:1 on cream | **Deliberate deviation:** a darker slate of the same hue, used for body copy on cream and tinted areas where `#64748B` falls just under AA |
+| Borders | `line` | `#E2E8F0` | decorative | Borders and dividers (never the only cue) |
 
-Rules: never use `sun-*` or `coral-*` (500 and lighter) as text on a light background. Never signal status by colour alone. Tokens live in `resources/css/app.css` (`@theme`).
+Rules: never use `sun-*`, `coral-*` or `bloom-*` (500 and lighter) as text on a light background. Never signal status by colour alone. Green means progress, blue means action. Tokens live in `resources/css/app.css` (`@theme`); illustrations use the same hex values (the only off-palette colours are Kanyana's skin and hair).
 
 ## Typography
 
@@ -45,3 +49,11 @@ No photographs or illustrations are used yet. The hero uses CSS letter tiles. Au
 ## Authenticated portals (later phases)
 
 Portals reuse these tokens and components but with calmer, role-appropriate layouts (parent: warm and simple; teacher: efficient; school and content admin: denser tables). Learner mode uses larger targets and audio-first screens. None of this exists yet.
+
+## Phones (signed-in screens)
+
+Verified with `scripts/e2e-mobile.mjs` (headless Chrome with mobile emulation; `E2E_WIDTH=390` or `320`). It visits 21 screens as a guardian, school administrator, teacher and platform administrator and checks: **no sideways scrolling**, **every control at least about 38px in both directions**, no console errors and no 5xx responses. Last run: 41 of 41 checks at 390px and at 320px.
+
+- Plain text links inside cards and lists get extra vertical padding at 640px and below (one rule at the end of `resources/css/app.css`). Buttons and navigation pills already have `min-h-11` or more and are excluded.
+- The portal logo link is 44px tall.
+- Not covered by the script: very long names and emails (they wrap with `break-all` where it matters), landscape phones, and real devices. A script cannot judge whether a screen *feels* easy to use; the screenshots from `SHOTS_DIR` are for a human to review.

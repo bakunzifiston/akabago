@@ -13,6 +13,7 @@ use App\Modules\Schools\Models\SchoolClass;
 use App\Support\Audit\AuditLogger;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /** Staff: who is in this class, and invitations to guardians. Learners are shown by display name only. */
@@ -21,6 +22,7 @@ final class ClassRosterPage extends Component
 {
     use ActsInSchool;
 
+    #[Locked]
     public string $classId = '';
 
     public string $guardian_email = '';
@@ -58,6 +60,8 @@ final class ClassRosterPage extends Component
     public function render(AuditLogger $audit): View
     {
         $class = $this->class();
+        // Re-checked on every render, not only on the first load: what the browser sends back is never trusted.
+        $this->authorize('view', $class);
         $user = auth()->user();
 
         // Learners reachable through this class AND visible to this user (teachers: only their own classes).

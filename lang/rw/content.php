@@ -16,6 +16,7 @@ return [
         'size' => 'Dosiye irimo ubusa cyangwa irenze ingano. Amashusho agera kuri MB 2 n\'amajwi agera kuri MB 5.',
         'type' => 'Ubu bwoko bwa dosiye ntibwemewe. Koresha ishusho ya PNG, JPEG cyangwa WebP, cyangwa amajwi ya MP3, OGG, WAV cyangwa M4A.',
         'rejected' => 'Dosiye ntiyatsinze igenzura ry\'umutekano kandi ntiyabitswe.',
+        'scan_unavailable' => 'Dosiye ntiyashoboye kugenzurwa ubu, bityo ntiyabitswe. Ongera ugerageze nyuma.',
         'corrupt' => 'Dosiye ntishoboye gusomwa nk\'ishusho yemewe.',
         'dimensions' => 'Ishusho irarenze. Ntarengwa ni pikiseli 4096 kuri 4096.',
         'already_attached' => 'Iyi dosiye isanzwe ifatanye n\'iyi verisiyo.',

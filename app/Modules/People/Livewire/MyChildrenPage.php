@@ -20,8 +20,10 @@ final class MyChildrenPage extends Component
 
         return view('people.my-children', [
             'children' => Learner::query()->visibleTo($user)
-                ->whereIn('learners.id', Guardianship::query()->where('user_id', $user?->id)->where('status', 'active')->select('learner_id'))
+                ->whereIn('learners.id', Guardianship::query()->where('user_id', $user?->id)->effective()->select('learner_id'))
                 ->orderBy('display_name')->get(),
+            // A count only: the paused child's name is not shown while nobody with authority is active.
+            'pausedCount' => Guardianship::query()->where('user_id', $user?->id)->paused()->count(),
         ])->title(__('people.children.title'));
     }
 }

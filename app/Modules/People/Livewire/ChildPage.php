@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\People\Livewire;
 
+use App\Modules\People\Actions\CorrectLearnerProfile;
 use App\Modules\People\Actions\DeleteLearner;
 use App\Modules\People\Actions\WithdrawConsent;
 use App\Modules\People\Models\Guardianship;
@@ -23,10 +24,48 @@ final class ChildPage extends Component
 
     public string $confirm_delete = '';
 
+    public bool $editing = false;
+
+    public string $display_name = '';
+
+    public string $birth_year = '';
+
+    public string $birth_month = '';
+
     public function mount(string $learnerId): void
     {
         $this->learnerId = $learnerId;
         $this->authorize('view', $this->learner());
+    }
+
+    public function edit(): void
+    {
+        $learner = $this->learner();
+        $this->authorize('correctProfile', $learner);
+
+        $this->display_name = $learner->display_name;
+        $this->birth_year = (string) ($learner->birth_year ?? '');
+        $this->birth_month = (string) ($learner->birth_month ?? '');
+        $this->resetErrorBag();
+        $this->editing = true;
+    }
+
+    public function cancelEdit(): void
+    {
+        $this->editing = false;
+        $this->resetErrorBag();
+    }
+
+    public function save(CorrectLearnerProfile $action): void
+    {
+        $action->handle(auth()->user(), $this->learner(), [
+            'display_name' => $this->display_name,
+            'birth_year' => $this->birth_year === '' ? null : $this->birth_year,
+            'birth_month' => $this->birth_month === '' ? null : $this->birth_month,
+        ]);
+
+        $this->editing = false;
+        session()->now('status', __('people.child.corrected'));
     }
 
     public function withdraw(WithdrawConsent $action): void
@@ -64,6 +103,8 @@ final class ChildPage extends Component
                 ->join('schools', 'schools.id', '=', 'learner_enrollments.school_id')
                 ->select('learner_enrollments.status', 'school_classes.name as class_name', 'schools.name as school_name')->get(),
             'canManage' => auth()->user()?->can('delete', $learner) ?? false,
+            'canConsent' => auth()->user()?->can('withdrawConsent', $learner) ?? false,
+            'canCorrect' => auth()->user()?->can('correctProfile', $learner) ?? false,
         ])->title($learner->display_name);
     }
 
@@ -73,7 +114,7 @@ final class ChildPage extends Component
         // reach a child only through a class roster, and see a name there and nothing else. Anyone who is
         // not this child's guardian gets a 404, not a 403, so the page does not even confirm it exists.
         return Learner::query()
-            ->whereIn('learners.id', Guardianship::query()->where('user_id', auth()->id())->where('status', Guardianship::STATUS_ACTIVE)->select('learner_id'))
+            ->whereIn('learners.id', Guardianship::query()->where('user_id', auth()->id())->effective()->select('learner_id'))
             ->where('public_id', $this->learnerId)->firstOrFail();
     }
 }

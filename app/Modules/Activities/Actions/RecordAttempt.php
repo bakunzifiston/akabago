@@ -108,6 +108,6 @@ final class RecordAttempt
     private function activeLearner(User $user, int $learnerId): ?Learner
     {
         return Learner::query()->whereKey($learnerId)->where('status', Learner::STATUS_ACTIVE)
-            ->whereIn('learners.id', Guardianship::query()->where('user_id', $user->id)->where('status', Guardianship::STATUS_ACTIVE)->select('learner_id'))->first();
+            ->whereIn('learners.id', Guardianship::query()->where('user_id', $user->id)->effective()->select('learner_id'))->first();
     }
 }

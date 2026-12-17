@@ -77,7 +77,7 @@ final class CreateSuperAdmin extends Command
         $this->line('One-time link to set the password (expires in '.config('auth.passwords.users.expire').' minutes):');
         $this->line($url);
         $this->newLine();
-        $this->components->warn('Two-factor authentication is not enforced yet. Do not use this account in production until it is.');
+        $this->components->warn('This account must set up an authenticator app at first sign-in (/app/security) before it can use the portal.');
 
         return self::SUCCESS;
     }
