@@ -96,5 +96,7 @@ return [
 
     'two_factor' => [
         'enforce' => (bool) env('TWO_FACTOR_ENFORCE', true),
+        // The "Protect your account" reminder on the dashboard. On by default; switch it off only on a local machine (TWO_FACTOR_NUDGE=false).
+        'nudge' => (bool) env('TWO_FACTOR_NUDGE', true),
     ],
 ];
