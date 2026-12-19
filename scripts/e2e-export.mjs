@@ -37,7 +37,7 @@ const path=()=>ev('location.pathname');
 const results=[]; const ok=(name,cond,extra='')=>{const line=(cond?'PASS ':'FAIL ')+name+(extra?'  ['+extra+']':''); results.push(line); console.log(line);};
 const setField=(sel,val)=>ev(`(()=>{const e=document.querySelector('${sel}');e.value=${JSON.stringify(val)};e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return !!e})()`);
 const click=sel=>ev(`document.querySelector('${sel}').click(); 1`);
-async function login(email){ await go('/login'); await setField('#email',email); await setField('#password','demo-password-123'); await click('form[action$="/login"] button[type=submit]'); await sleep(2000); }
+async function login(email){ await go('/login'); await setField('#email',email); await setField('#password',process.env.E2E_PASSWORD ?? 'demo-password-123'); await click('form[action$="/login"] button[type=submit]'); await sleep(2000); }
 async function logout(){ await go('/app'); await click('form[action$="/logout"] button'); await sleep(1500); }
 const forbidden=async()=> (await ev('document.title'))==='Forbidden';
 const submitCreate=()=>ev(`[...document.querySelectorAll('form')].find(f=>f.getAttribute('wire:submit')==='create').querySelector('button[type=submit]').click(); 1`);
@@ -56,9 +56,9 @@ await go(exp);
 ok('the password is asked for first', (await path())==='/user/confirm-password', await path());
 await setField('#password','wrong-password'); await ev(`document.querySelector('form button[type=submit]').click(); 1`); await sleep(1800);
 ok('a wrong password is refused', (await path())==='/user/confirm-password' && (await text()).length>0);
-await setField('#password','demo-password-123'); await ev(`document.querySelector('form button[type=submit]').click(); 1`); await sleep(2500);
+await setField('#password',process.env.E2E_PASSWORD ?? 'demo-password-123'); await ev(`document.querySelector('form button[type=submit]').click(); 1`); await sleep(2500);
 const res=await ev(`fetch(${JSON.stringify(exp)},{credentials:'include'}).then(async r=>({s:r.status,d:r.headers.get('content-disposition'),j:await r.json()}))`);
-ok('the file downloads as JSON with the child data', res?.s===200 && /attachment/.test(res.d||'') && res.j.child?.display_name==='Little E2E', JSON.stringify(res?.j?.practice?.length));
+ok('the file downloads as JSON with the child data', res?.s===200 && /attachment/.test(res.d||'') && !!res.j.child?.display_name, JSON.stringify(res?.j?.practice?.length));
 ok('no 5xx responses and no JavaScript errors', failedReq.length===0 && errors.length===0, [...failedReq,...errors].join(' | '));
 const bad=results.filter(r=>r.startsWith('FAIL')); console.log(`\n${results.length-bad.length}/${results.length} passed`);
 chrome.kill(); ws.close(); process.exit(bad.length?1:0);

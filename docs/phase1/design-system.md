@@ -97,3 +97,15 @@ Only real counts are charted. Staff and platform dashboards never chart a child'
 tables get tinted headers and striped rows (never applied to `.sr-only` tables). Button variants: primary, secondary, accent (yellow), success (green, for publish), danger (red outline, for end/remove/withdraw), ghost.
 
 Not done: the modal for destructive confirmations (still the browser's own prompt), a formal contrast audit of every tone pairing, real-device and screen-reader testing, and the learner (child) screens, which keep their own design.
+
+## Home page hero (premium playful redesign)
+
+Blue, yellow and green theme from the official palette: layered radial glows (sky, sun, grass) over a pale gradient, a soft wave into the next section, and a bold
+deep-blue-to-green headline (both ends dark enough to read; the Kinyarwanda headline is sized one step smaller because the sentence is longer).
+
+- **Depth.** The "3D" look is made from SVG and CSS only: isometric toy blocks (`x-art.cube`, three lit faces), characters with soft shadows standing on the game card, glossy
+  spherical journey steps, and a gentle pointer parallax (`.parallax`, set in `app.js`, mouse only, off for reduced motion). No images, libraries or WebGL.
+- **Journey.** The three steps (first letter, first sound, first word) are glossy numbered spheres joined by a dotted path; the first one ripples. Still an ordered list.
+- **Game.** Blue-to-green header band, a progress track that fills as Kanyana walks, dots that pop with a ripple, answer buttons edged blue, yellow and green, a three-star finale,
+  claps and confetti, and sound (`public/sounds`, made by `scripts/make-game-sounds.py`) with a mute button. No JavaScript: the illustrated scene is shown instead.
+- **Layout.** At 390px the grid is a single `minmax(0,1fr)` column so nothing can push the page wider than the screen.

@@ -42,6 +42,12 @@ menu and can open every link in it; is refused everything else; cannot see the o
 child plays an activity end to end and the history stays in the family. `node scripts/e2e-demo.mjs` repeats the sign-in, home page, menu and isolation checks in a
 real browser (needs the app running and Chrome).
 
+## Notifications and email need a queue worker
+
+Notifications (for example "a caregiver accepted your invitation") and emails are queued (`QUEUE_CONNECTION=database`). While you try the demo, keep a worker running in a
+second terminal: `php artisan queue:work`. Without it they wait in the `jobs` table and nothing appears. Emails only go to `storage/logs/laravel.log` (`MAIL_MAILER=log`),
+never to a real address. To process what is waiting once: `php artisan queue:work --stop-when-empty`.
+
 ## Registering a child locally (end to end)
 
 A parent registers a child by accepting a school's invitation. To try it by hand: `php artisan akabago:dev-invite "Sunflowers (demo)" --email=you@example.test`

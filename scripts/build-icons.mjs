@@ -8,7 +8,7 @@ const USED = [
   'bell', 'shield-check', 'lock-keyhole', 'log-out', 'menu', 'x', 'chevron-left', 'chevron-right', 'chevron-down', 'chevrons-left', 'search', 'eye', 'eye-off',
   'check', 'circle-check', 'triangle-alert', 'info', 'plus', 'pencil', 'download', 'chart-column', 'gamepad-2', 'puzzle', 'heart-handshake', 'user-plus',
   'mail', 'building-2', 'scroll-text', 'activity', 'user-cog', 'file-text', 'house', 'baby', 'sparkles', 'circle-alert', 'loader-circle', 'badge-check',
-  'inbox', 'layers', 'book-marked', 'arrow-right', 'users-round', 'chart-bar', 'settings', 'clock', 'history', 'trending-up', 'list-checks', 'chart-pie',
+  'inbox', 'layers', 'book-marked', 'arrow-right', 'users-round', 'chart-bar', 'settings', 'clock', 'volume-2', 'history', 'trending-up', 'list-checks', 'chart-pie',
 ];
 
 const out = {};

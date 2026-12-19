@@ -1,4 +1,4 @@
-@props(['pose' => 'wave']) {{-- wave | celebrate | read | walk | hold --}}
+@props(['pose' => 'wave', 'shirt' => '#2563EB']) {{-- wave | celebrate | read | walk | hold --}}
 {{-- A friend for Kanyana: unnamed boy, same proportions and poses. Fictional. --}}
 <svg viewBox="0 0 200 270" fill="none" aria-hidden="true" focusable="false" {{ $attributes }}>
     <ellipse cx="100" cy="258" rx="58" ry="8" fill="#0F172A" opacity=".12"/>
@@ -26,7 +26,7 @@
             <path d="M70 142 L62 184 M130 142 L138 184" stroke="#9A6040" stroke-width="13" stroke-linecap="round"/>
     @endswitch
     {{-- tee and shorts --}}
-    <path d="M66 126 Q100 114 134 126 L142 180 Q100 190 58 180 Z" fill="#2563EB"/>
+    <path d="M66 126 Q100 114 134 126 L142 180 Q100 190 58 180 Z" fill="{{ $shirt }}"/>
     <path d="M60 156 Q100 166 140 156" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>
     <path d="M62 178 Q100 188 138 178 L144 214 H104 L100 202 L96 214 H56 Z" fill="#F59E0B"/>
     {{-- head, hair --}}

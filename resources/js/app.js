@@ -10,6 +10,23 @@
 // Landing page polish. Everything here is optional: the page is complete without it.
 document.documentElement.classList.add('js');
 
+// The demo game on the public home page (only does anything where the page has it).
+import './demo-game.js';
+
+// Hero depth: layers marked .parallax drift a few pixels with the pointer. Only with a mouse, and never for reduced motion.
+const parallaxHost = document.querySelector('[data-parallax]');
+if (parallaxHost && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    parallaxHost.addEventListener('pointermove', (e) => {
+        const r = parallaxHost.getBoundingClientRect();
+        parallaxHost.style.setProperty('--px', String(((e.clientX - r.left) / r.width - 0.5) * 2));
+        parallaxHost.style.setProperty('--py', String(((e.clientY - r.top) / r.height - 0.5) * 2));
+    });
+    parallaxHost.addEventListener('pointerleave', () => {
+        parallaxHost.style.setProperty('--px', '0');
+        parallaxHost.style.setProperty('--py', '0');
+    });
+}
+
 const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom, .stagger, .pop-in, .story-step');
 if (reveals.length) {
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

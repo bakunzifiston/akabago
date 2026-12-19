@@ -38,7 +38,7 @@ const path=()=>ev('location.pathname');
 const results=[]; const ok=(name,cond,extra='')=>{const line=(cond?'PASS ':'FAIL ')+name+(extra?'  ['+extra+']':''); results.push(line); console.log(line);};
 const setField=(sel,val)=>ev(`(()=>{const e=document.querySelector('${sel}');e.value=${JSON.stringify(val)};e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return !!e})()`);
 const click=sel=>ev(`document.querySelector('${sel}').click(); 1`);
-async function login(email){ await go('/login'); await setField('#email',email); await setField('#password','demo-password-123'); await click('form[action$="/login"] button[type=submit]'); await sleep(2000); }
+async function login(email){ await go('/login'); await setField('#email',email); await setField('#password',process.env.E2E_PASSWORD ?? 'demo-password-123'); await click('form[action$="/login"] button[type=submit]'); await sleep(2000); }
 async function logout(){ await go('/app'); await click('form[action$="/logout"] button'); await sleep(1500); }
 const forbidden=async()=> (await ev('document.title'))==='Forbidden';
 const submitCreate=()=>ev(`[...document.querySelectorAll('form')].find(f=>f.getAttribute('wire:submit')==='create').querySelector('button[type=submit]').click(); 1`);

@@ -584,3 +584,97 @@ main label { color: var(--color-ink); }
 main table:not(.sr-only) { border-collapse: separate; border-spacing: 0; width: 100%; }
 main table:not(.sr-only) thead th { background: var(--tn-tint, var(--color-brand-100)); color: var(--tn-ink, var(--color-brand-800)); font-weight: 800; }
 main table:not(.sr-only) tbody tr:nth-child(even) td, main table:not(.sr-only) tbody tr:nth-child(even) th { background: color-mix(in srgb, var(--tn-tint, var(--color-brand-100)) 22%, #fff); }
+
+/* ---------- Demo game on the home page ---------- */
+.js .game-nojs { display: none; }
+
+/* Cheers: claps rise and fade, confetti falls; both are decorative and switched off for people who ask for less motion. */
+.game-react { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 20; border-radius: inherit; }
+.react-clap { position: absolute; bottom: 20%; font-size: 2rem; opacity: 0; animation: clap-rise 1.8s ease-out var(--delay, 0ms) both; }
+.react-clap-big { font-size: 3.5rem; bottom: 10%; animation-duration: 2.4s; }
+@keyframes clap-rise { 0% { transform: translate(0, 0) scale(0.4); opacity: 0; } 15% { opacity: 1; transform: translate(calc(var(--dx) * 0.2), -30px) scale(1.25); } 100% { transform: translate(var(--dx), -260px) scale(1); opacity: 0; } }
+.react-confetti { position: absolute; top: -12px; width: 0.6rem; height: 1rem; border-radius: 2px; opacity: 0; animation: confetti-fall 3s ease-in var(--delay, 0ms) both; }
+@keyframes confetti-fall { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), 520px) rotate(var(--spin, 360deg)); opacity: 0.9; } }
+@keyframes walker-hop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -14px; } }
+@media (prefers-reduced-motion: reduce) { .react-clap, .react-confetti, .game-walker.is-hop { animation: none; } }
+
+/* Parts of the home page start just off-screen and slide in as you scroll; never let them make the page pan sideways. */
+html, body { overflow-x: clip; }
+
+
+/* ================= Home page hero redesign ================= */
+.hero-home {
+    background:
+        radial-gradient(46rem 26rem at 88% -8%, rgb(56 189 248 / 0.38), transparent 62%),
+        radial-gradient(34rem 24rem at -8% 18%, rgb(253 224 71 / 0.5), transparent 62%),
+        radial-gradient(40rem 22rem at 62% 108%, rgb(134 239 172 / 0.5), transparent 62%),
+        linear-gradient(180deg, #eef6ff 0%, #fffbeb 62%, #fff 100%);
+}
+/* Bold gradient headline: deep blue into green. Both ends stay dark enough to read on the pale background. */
+.hero-title { color: var(--color-brand-800); background: linear-gradient(100deg, var(--color-brand-800) 0%, var(--color-brand-600) 48%, var(--color-grow-700) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Pointer parallax: layers marked .parallax slide a little with the pointer (set by app.js; off for reduced motion). */
+.parallax { translate: calc(var(--px, 0) * var(--d, 0) * 1px) calc(var(--py, 0) * var(--d, 0) * 1px); transition: translate 0.25s ease-out; }
+.parallax.d1 { --d: 6; } .parallax.d2 { --d: 12; } .parallax.d3 { --d: -9; }
+
+/* The journey: three glossy, solid-looking steps joined by a dotted path that draws itself. */
+.journey-node { position: relative; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 9999px; color: #fff;
+    background: radial-gradient(circle at 30% 24%, var(--hi), var(--a) 52%, var(--b));
+    box-shadow: 0 14px 20px -8px var(--glow), inset 0 -7px 10px rgb(0 0 0 / 0.18), inset 0 5px 7px rgb(255 255 255 / 0.55); }
+@media (min-width: 640px) { .journey-node { width: 5.25rem; height: 5.25rem; } }
+.node-blue { --hi: #93c5fd; --a: #2563eb; --b: #1e40af; --glow: rgb(37 99 235 / 0.55); }
+.node-yellow { --hi: #fef08a; --a: #f59e0b; --b: #d97706; --glow: rgb(245 158 11 / 0.55); color: var(--color-ink); }
+.node-green { --hi: #86efac; --a: #16a34a; --b: #166534; --glow: rgb(22 163 74 / 0.5); }
+.journey-num { position: absolute; top: -0.2rem; right: -0.2rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 9999px; background: #fff; color: var(--color-ink); font-size: 0.8rem; font-weight: 900; box-shadow: var(--shadow-soft); }
+.journey-draw { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .journey-node { animation: node-bob 4.5s ease-in-out infinite; }
+    .journey li:nth-child(2) .journey-node { animation-delay: 0.6s; }
+    .journey li:nth-child(3) .journey-node { animation-delay: 1.2s; }
+    .node-blue::before { content: ''; position: absolute; inset: -6px; border-radius: inherit; border: 3px solid rgb(37 99 235 / 0.45); animation: ripple 2.4s ease-out infinite; }
+}
+@keyframes node-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes ripple { 0% { transform: scale(0.85); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
+
+/* The game card: rounded, with a blue-to-green header band. */
+.game-card { position: relative; overflow: hidden; border-radius: 1.75rem; background: #fff; box-shadow: 0 30px 60px -24px rgb(30 64 175 / 0.45), 0 0 0 1px rgb(37 99 235 / 0.1); }
+.game-head { position: relative; padding: 1.1rem 1.25rem 1.25rem; padding-right: 7.5rem; background: linear-gradient(120deg, var(--color-brand-700), var(--color-brand-600) 55%, var(--color-grow-600)); }
+.game-head::after { content: ''; position: absolute; inset: auto 0 0 0; height: 0.35rem; background: linear-gradient(90deg, var(--color-sun-400), var(--color-sun-500)); }
+.game-sound { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 5; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding: 0 0.85rem; border-radius: 9999px; background: rgb(255 255 255 / 0.95); color: var(--color-brand-800); font-size: 0.8rem; font-weight: 800; box-shadow: var(--shadow-soft); }
+.game-sound.is-off { background: rgb(255 255 255 / 0.6); color: var(--color-ink-muted); }
+
+/* Progress: dots on a track; the green fill and Kanyana move together along (100% - dot width) / 5 per step. */
+.game-track { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.1rem; height: 0.7rem; border-radius: 9999px; background: var(--color-line); }
+.game-track-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-grow-500), var(--color-sun-500)); transition: width 0.8s ease-in-out; box-shadow: 0 0 10px rgb(22 163 74 / 0.5); }
+.track-0 { width: 0; } .track-1 { width: 20%; } .track-2 { width: 40%; } .track-3 { width: 60%; } .track-4 { width: 80%; } .track-5 { width: 100%; }
+.game-dot { position: relative; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: #fff; border: 3px solid var(--color-line); font-weight: 900; color: var(--color-ink-muted); transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s; }
+.game-dot.is-done { background: radial-gradient(circle at 30% 25%, #86efac, var(--color-grow-600)); border-color: var(--color-grow-600); color: #fff; transform: scale(1.08); box-shadow: 0 6px 12px -4px rgb(22 163 74 / 0.6); }
+.game-flag { border-color: var(--color-sun-500); color: var(--color-sun-700); }
+.game-flag.is-done { background: radial-gradient(circle at 30% 25%, #fef08a, var(--color-sun-500)); border-color: var(--color-sun-500); color: var(--color-ink); }
+@media (prefers-reduced-motion: no-preference) {
+    .game-dot.is-done::after { content: ''; position: absolute; inset: -3px; border-radius: inherit; border: 3px solid var(--color-grow-500); animation: ripple 0.9s ease-out both; }
+    .game-dot.is-done { animation: dot-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+}
+@keyframes dot-pop { 0% { transform: scale(0.8); } 100% { transform: scale(1.08); } }
+/* Kanyana stands over the dot she has reached: dot centres sit at 1.25rem + n * (100% - 2.5rem) / 5. */
+.game-walker { position: absolute; bottom: 0; left: calc(1.25rem - 1.3rem + (100% - 2.5rem) * var(--n, 0) / 5); transition: left 0.8s ease-in-out; }
+.walk-0 { --n: 0; } .walk-1 { --n: 1; } .walk-2 { --n: 2; } .walk-3 { --n: 3; } .walk-4 { --n: 4; } .walk-5, .walk-6 { --n: 5; }
+.game-walker.is-hop { animation: walker-hop 0.7s ease-out; }
+@media (prefers-reduced-motion: reduce) { .game-walker, .game-track-fill { transition: none; } .game-walker.is-hop { animation: none; } }
+
+/* Answer buttons: big, round, with a colour edge that cycles blue, yellow, green. */
+.game-option { --o: var(--color-brand-400); display: flex; min-height: 6rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 1.4rem; background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--o) 12%, #fff)); border: 3px solid color-mix(in srgb, var(--o) 55%, #fff); border-bottom-width: 6px; padding: 0.75rem; text-align: center; color: var(--color-ink); box-shadow: var(--shadow-soft); transition: transform 0.15s, border-color 0.15s, background 0.15s; cursor: pointer; }
+.game-option:nth-child(3n+2) { --o: var(--color-sun-500); }
+.game-option:nth-child(3n+3) { --o: var(--color-grow-500); }
+.game-option:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--o); }
+.game-option:active:not(:disabled) { transform: translateY(2px) scale(0.98); border-bottom-width: 3px; }
+.game-option.is-right { background: var(--color-grow-100); border-color: var(--color-grow-600); animation: dot-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.game-option.is-wrong { background: var(--color-coral-50); border-color: var(--color-coral-500); opacity: 0.75; }
+
+/* Finale: three stars pop in one after another. */
+.finale-stars { display: flex; justify-content: center; gap: 0.4rem; font-size: 2.6rem; line-height: 1; color: var(--color-sun-500); filter: drop-shadow(0 4px 6px rgb(245 158 11 / 0.5)); }
+.finale-stars span:nth-child(2) { font-size: 3.4rem; margin-top: -0.6rem; }
+@media (prefers-reduced-motion: no-preference) {
+    .finale-stars span { display: inline-block; animation: dot-pop 0.6s cubic-bezier(0.3, 1.8, 0.5, 1) both; }
+    .finale-stars span:nth-child(1) { animation-delay: 0.1s; } .finale-stars span:nth-child(2) { animation-delay: 0.3s; } .finale-stars span:nth-child(3) { animation-delay: 0.5s; }
+}

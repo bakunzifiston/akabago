@@ -1,59 +1,68 @@
 <x-layouts.public :title="__('home.meta.title')" :description="__('home.meta.description')">
 
-    {{-- Hero --}}
-    <section aria-labelledby="hero-heading" class="relative overflow-hidden bg-gradient-to-b from-sun-50 via-cream to-white">
-        <div aria-hidden="true" class="pointer-events-none absolute -left-24 top-10 size-72 rounded-full bg-sun-200/50 blur-2xl"></div>
-        <div aria-hidden="true" class="pointer-events-none absolute -right-20 bottom-0 size-80 rounded-full bg-learn-100 blur-2xl"></div>
+    {{-- Hero: bold headline, the first-steps journey, and the little Kanyana game --}}
+    <section aria-labelledby="hero-heading" class="hero-home relative overflow-hidden" data-parallax>
+        {{-- Soft colour glows and floating toy blocks (decorative; the blocks drift with the pointer on large screens) --}}
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+            <x-art.cube letter="A" tone="sun" class="parallax d2 absolute left-[1%] top-[60%] hidden w-14 motion-safe:animate-float-slow xl:block" />
+            <x-art.cube letter="B" tone="brand" class="parallax d3 absolute right-[2%] top-[10%] hidden w-16 motion-safe:animate-float md:block" />
+            <x-art.cube letter="1" tone="grow" class="parallax d1 absolute left-[44%] top-[6%] hidden w-12 motion-safe:animate-float-slow lg:block" />
+        </div>
 
-        <x-container class="relative grid items-center gap-10 py-12 sm:py-20 lg:grid-cols-[1.05fr_1fr]">
-            <div class="hero-in">
-                <x-badge tone="brand" class="self-start">{{ __('home.hero.eyebrow') }}</x-badge>
-                <h1 id="hero-heading" class="mt-5 text-4xl font-black sm:text-5xl lg:text-6xl">{{ __('home.hero.title') }}</h1>
+        <x-container class="relative grid grid-cols-[minmax(0,1fr)] items-center gap-12 pb-24 pt-10 sm:pt-16 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
+            <div class="hero-in min-w-0">
+                <x-badge tone="brand" class="self-start shadow-soft">{{ __('home.hero.eyebrow') }}</x-badge>
+                <h1 id="hero-heading" @class(['hero-title mt-5 font-black leading-[1.04] tracking-tight', 'text-[2.7rem] sm:text-6xl lg:text-7xl' => app()->getLocale() !== 'rw', 'text-[2.3rem] sm:text-5xl lg:text-6xl' => app()->getLocale() === 'rw'])>{{ __('home.hero.title') }}</h1>
+                <svg aria-hidden="true" viewBox="0 0 220 14" class="mt-3 h-3.5 w-40 sm:w-52" fill="none"><path d="M3 9 C 30 1, 55 14, 85 6 S 140 2, 170 8 S 205 6, 217 4" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" /></svg>
                 <p class="mt-6 max-w-xl text-lg text-ink-muted sm:text-xl">{{ __('home.hero.lead') }}</p>
 
-                {{-- Visual progress: first letter, first sound, first word --}}
-                <div class="mt-6 max-w-xl rounded-card bg-white p-4 shadow-soft ring-1 ring-ink/5">
+                {{-- The journey: first letter, first sound, first word --}}
+                <div class="journey mt-8 max-w-xl">
                     <p class="text-sm font-extrabold uppercase tracking-widest text-brand-800">{{ __('home.hero.path_label') }}</p>
-                    <ol class="relative mt-3 flex items-start justify-between">
-                        <span aria-hidden="true" class="absolute inset-x-[16.6%] top-4 h-1.5 rounded-full bg-ink/10"></span>
-                        <span aria-hidden="true" class="absolute left-[16.6%] top-4 h-1.5 w-1/3 rounded-full bg-grow-500"></span>
+                    <ol class="relative mt-4 grid grid-cols-3 gap-2">
+                        <svg aria-hidden="true" viewBox="0 0 300 50" preserveAspectRatio="none" class="absolute inset-x-[14%] top-2 h-12 w-[72%]" fill="none">
+                            <path d="M0 26 C 40 2, 80 50, 150 26 S 260 2, 300 26" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 11" />
+                            <path d="M0 26 C 40 2, 80 50, 150 26" class="journey-draw" stroke="#16A34A" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 11" />
+                        </svg>
                         @foreach (__('home.hero.path') as $i => $label)
-                            <li class="relative flex w-1/3 flex-col items-center gap-1 text-center">
-                                <span @class([
-                                    'grid size-9 place-items-center rounded-full text-sm font-black ring-4 ring-white',
-                                    'bg-grow-600 text-white' => $i === 0,
-                                    'bg-sun-500 text-ink' => $i === 1,
-                                    'border-2 border-ink/20 bg-white text-ink' => $i === 2,
-                                ])>{{ $i + 1 }}</span>
-                                <span class="text-sm font-bold leading-tight">{{ $label }}</span>
+                            <li class="relative flex flex-col items-center gap-2 text-center">
+                                <span @class(['journey-node', 'node-blue' => $i === 0, 'node-yellow' => $i === 1, 'node-green' => $i === 2])>
+                                    @if ($i === 0)<span class="text-3xl font-black sm:text-4xl">A</span>
+                                    @elseif ($i === 1)<x-icon name="volume-2" class="size-8 sm:size-9" />
+                                    @else<span class="text-xl font-black tracking-wide sm:text-2xl">ABA</span>@endif
+                                    <span class="journey-num">{{ $i + 1 }}</span>
+                                </span>
+                                <span class="text-sm font-extrabold leading-tight sm:text-base">{{ $label }}</span>
                             </li>
                         @endforeach
                     </ol>
                 </div>
-
-                <p class="mt-5 max-w-xl text-lg font-bold text-brand-900">{{ __('home.hero.support') }}</p>
-                <div class="mt-7 flex flex-wrap gap-3">
-                    <x-button href="#how" class="press !px-8 shadow-soft">{{ __('home.hero.cta_primary') }}</x-button>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <x-button href="#how" class="press !px-8 shadow-lift">{{ __('home.hero.cta_primary') }}</x-button>
                     <x-button href="#join" variant="secondary" class="press !px-8">{{ __('home.hero.cta_secondary') }}</x-button>
                 </div>
             </div>
 
-            {{-- Illustrated learning scene --}}
-            <div role="img" aria-label="{{ __('home.hero.art_label') }}" class="hero-scene relative mx-auto aspect-square w-full max-w-md lg:max-w-lg">
-                <div aria-hidden="true" class="absolute inset-4 rounded-full bg-brand-100"></div>
-                <div aria-hidden="true" class="absolute inset-12 rounded-full bg-sun-100"></div>
-                <x-art.sun class="absolute right-2 top-0 w-24 motion-safe:animate-float-slow" />
-                <x-art.cloud class="absolute left-0 top-12 w-28 opacity-95 motion-safe:animate-float-slow" />
-                <x-art.cloud class="absolute right-6 top-[38%] w-20 opacity-90 motion-safe:animate-float" />
-                <x-art.star class="absolute left-[14%] top-[34%] w-10 motion-safe:animate-wiggle" />
-                <x-art.star class="absolute right-[10%] top-[16%] w-8 motion-safe:animate-wiggle" />
-                <x-art.friend pose="hold" class="absolute bottom-3 left-[2%] w-[36%] drop-shadow-sm motion-safe:animate-float-slow" />
-                <x-art.kanyana pose="wave" class="absolute bottom-3 left-[34%] w-[40%] drop-shadow-sm motion-safe:animate-float" />
-                <x-art.blocks class="absolute bottom-3 right-0 w-[30%]" />
-                <x-art.book class="absolute right-[2%] top-[44%] w-[24%] motion-safe:-rotate-6" />
-                <x-art.pencil class="absolute bottom-1 left-[38%] w-[20%] motion-safe:rotate-6" />
+            {{-- Right side of the banner: the little game. Without JavaScript the illustrated scene is shown instead. --}}
+            <div class="relative mx-auto w-full min-w-0 max-w-lg">
+                <div class="game-nojs">
+                    <div role="img" aria-label="{{ __('home.hero.art_label') }}" class="hero-scene relative mx-auto aspect-square w-full max-w-md lg:max-w-lg">
+                        <div aria-hidden="true" class="absolute inset-4 rounded-full bg-brand-100"></div>
+                        <div aria-hidden="true" class="absolute inset-12 rounded-full bg-sun-100"></div>
+                        <x-art.sun class="absolute right-2 top-0 w-24 motion-safe:animate-float-slow" />
+                        <x-art.cloud class="absolute left-0 top-12 w-28 opacity-95 motion-safe:animate-float-slow" />
+                        <x-art.star class="absolute left-[14%] top-[34%] w-10 motion-safe:animate-wiggle" />
+                        <x-art.friend pose="hold" class="absolute bottom-3 left-[2%] w-[36%] drop-shadow-sm motion-safe:animate-float-slow" />
+                        <x-art.kanyana pose="wave" class="absolute bottom-3 left-[34%] w-[40%] drop-shadow-sm motion-safe:animate-float" />
+                        <x-art.blocks class="absolute bottom-3 right-0 w-[30%]" />
+                    </div>
+                </div>
+                @include('public.home.play')
             </div>
         </x-container>
+
+        {{-- A soft wave into the next section --}}
+        <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" class="absolute inset-x-0 bottom-[-1px] h-12 w-full sm:h-16" fill="none"><path d="M0 44 C 240 0 480 84 720 44 S 1200 4 1440 44 V80 H0 Z" fill="#fff" /></svg>
     </section>
 
     {{-- The meaning behind the name --}}
