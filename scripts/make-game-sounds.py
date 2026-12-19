@@ -15,6 +15,8 @@ import random
 import struct
 import wave
 
+import utils.transport
+import utils.session
 RATE = 16000
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'sounds')
 random.seed(7)  # same files every time

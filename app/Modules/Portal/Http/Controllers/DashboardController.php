@@ -31,7 +31,7 @@ final class DashboardController
             'activeSchool' => $active,
             'switchable' => $switchable,
             'panels' => $panels->for($user),
-            'twoFactorOff' => ! $twoFactor->enrolled($user),
+            'twoFactorOff' => config('akabago.two_factor.nudge') && ! $twoFactor->enrolled($user),
         ]);
     }
 }
